@@ -1,0 +1,23 @@
+<nav class="mt-6 border-t border-slate-200/80 pt-4">
+  <div class="grid grid-cols-4 text-[11px] font-semibold">
+    <%= link_to feed_path, class: nav_classes(@active_tab == :feed) do %>
+      <span class="text-lg">🍽️</span>
+      <span>Feed</span>
+    <% end %>
+
+    <%= link_to match_path, class: nav_classes(@active_tab == :match) do %>
+      <span class="text-lg">🤝</span>
+      <span>Match</span>
+    <% end %>
+
+    <%= link_to chat_path, class: nav_classes(@active_tab == :chat) do %>
+      <span class="text-lg">💬</span>
+      <span>Chat</span>
+    <% end %>
+
+    <%= link_to review_path, class: nav_classes(@active_tab == :review) do %>
+      <span class="text-lg">⭐</span>
+      <span>Review</span>
+    <% end %>
+  </div>
+</nav>

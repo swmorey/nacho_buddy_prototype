@@ -1,0 +1,63 @@
+<% content_for :title, "Nacho Feed" %>
+<% @active_tab = :feed %>
+
+<section class="screen-card relative pb-6">
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Feed</p>
+      <h1 class="mt-2 text-2xl font-semibold text-slate-900">Discover who is up for a bite.</h1>
+    </div>
+    <span class="rounded-full bg-[#fff2e4] px-3 py-2 text-xs font-semibold text-[#ef7e2e]"><%= current_state[:selected_city] %></span>
+  </div>
+
+  <%= form_with url: feed_path, method: :patch, class: "mt-5 rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm" do %>
+    <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="selected_city">Location Filter</label>
+    <div class="mt-2 flex gap-3">
+      <select id="selected_city" name="selected_city" class="w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+        <% @cities.each do |city| %>
+          <option value="<%= city %>" <%= "selected" if current_state[:selected_city] == city %>><%= city %></option>
+        <% end %>
+      </select>
+      <%= submit_tag "Apply", class: "rounded-full bg-[#26a269] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1c8c59]" %>
+    </div>
+  <% end %>
+
+  <% if current_state[:persona] == "leo" %>
+    <div class="mt-4 rounded-[1.5rem] bg-[#f2fbf6] px-4 py-3 text-sm text-slate-600">
+      Leo’s path starts in Chicago so the feed immediately surfaces affordable local options.
+    </div>
+  <% end %>
+
+  <div class="mt-5 space-y-4">
+    <% @feed_items.each do |buddy| %>
+      <%= link_to buddy_details_path(slug: buddy[:slug]), class: "block rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md" do %>
+        <div class="flex items-start gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-[#fff3e4] text-2xl">
+            <%= avatar_emoji(buddy[:avatar]) %>
+          </div>
+
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-sm font-semibold text-slate-900"><%= buddy[:username] %></p>
+              <p class="text-xs font-semibold text-slate-400"><%= buddy[:time] %></p>
+            </div>
+
+            <p class="mt-1 text-sm text-slate-500"><%= buddy[:location] %>, <%= buddy[:city] %></p>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <% buddy[:vibe].each do |vibe| %>
+                <span class="rounded-full bg-[#fff2e4] px-3 py-1.5 text-xs font-semibold text-[#e77725]"><%= vibe %></span>
+              <% end %>
+            </div>
+
+            <p class="mt-3 text-sm leading-6 text-slate-500"><%= buddy[:note] %></p>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= link_to "+", plan_path, class: "absolute bottom-26 right-1 flex h-14 w-14 items-center justify-center rounded-full bg-[#ef7e2e] text-3xl font-light text-white shadow-[0_18px_30px_rgba(239,126,46,0.35)] transition hover:bg-[#dc6d1d]" %>
+
+  <%= render "bottom_nav" %>
+</section>

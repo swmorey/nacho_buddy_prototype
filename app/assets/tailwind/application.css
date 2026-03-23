@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: "Avenir Next", "Nunito", "Trebuchet MS", sans-serif;
+}
+
+summary {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen-card {
+  animation: screen-in 320ms ease-out;
+}
+
+.iphone-frame {
+  position: relative;
+  width: 24rem;
+  border-radius: 3.3rem;
+  background: linear-gradient(180deg, #101114 0%, #292c32 100%);
+  padding: 0.8rem;
+  box-shadow: 0 40px 90px rgba(43, 27, 7, 0.24);
+}
+
+.iphone-screen {
+  position: relative;
+  display: flex;
+  min-height: 49rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2.7rem;
+  background: linear-gradient(180deg, #fffdfa 0%, #fff7ef 100%);
+}
+
+.iphone-notch {
+  position: absolute;
+  left: 50%;
+  top: 0.7rem;
+  z-index: 10;
+  height: 1.8rem;
+  width: 10rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #101114;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.home-indicator {
+  margin: 0.45rem auto 0.7rem;
+  height: 0.35rem;
+  width: 8.6rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+}

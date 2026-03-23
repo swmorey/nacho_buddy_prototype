@@ -1,0 +1,32 @@
+<% content_for :title, "Buddy Chat" %>
+<% @active_tab = :chat %>
+
+<section class="screen-card pb-4">
+  <div class="flex items-center gap-3">
+    <div class="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-[#fff3e4] text-2xl">
+      <%= avatar_emoji(@buddy[:avatar]) %>
+    </div>
+    <div>
+      <p class="text-lg font-semibold text-slate-900"><%= @buddy[:username] %></p>
+      <p class="text-sm text-slate-500"><%= @buddy[:location] %></p>
+    </div>
+  </div>
+
+  <div class="mt-6 space-y-4">
+    <div class="max-w-[82%] rounded-[1.5rem] rounded-tl-md bg-white px-4 py-3 text-sm leading-6 text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+      <%= @buddy[:message] %>
+    </div>
+
+    <div class="ml-auto max-w-[82%] rounded-[1.5rem] rounded-tr-md bg-[#4f7ff0] px-4 py-3 text-sm leading-6 text-white shadow-sm">
+      On my way. I’ll keep it casual and grab a seat nearby.
+    </div>
+  </div>
+
+  <div class="mt-6 rounded-[1.5rem] border border-dashed border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-400">
+    Type a reply...
+  </div>
+
+  <%= button_to "Meal Finished", complete_meal_path, method: :post, class: "mt-5 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+
+  <%= render "bottom_nav" %>
+</section>

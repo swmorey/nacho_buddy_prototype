@@ -1,0 +1,46 @@
+<% content_for :title, "Nacho Match" %>
+<% @active_tab = :match %>
+
+<section class="screen-card pb-4">
+  <div class="text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Match!</p>
+    <h1 class="mt-2 text-3xl font-semibold text-slate-900">Your order of cheesy destiny is ready.</h1>
+  </div>
+
+  <div class="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+    <div class="flex items-center justify-center gap-5">
+      <div class="text-center">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-[#fff3e4] text-3xl">
+          <%= avatar_emoji(current_state[:avatar]) %>
+        </div>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">You</p>
+        <p class="mt-1 text-sm font-semibold text-slate-700"><%= current_state[:username] %></p>
+      </div>
+
+      <div class="text-3xl">🤝</div>
+
+      <div class="text-center">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-[#e9f8ef] text-3xl">
+          <%= avatar_emoji(@buddy[:avatar]) %>
+        </div>
+        <p class="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Buddy</p>
+        <p class="mt-1 text-sm font-semibold text-slate-700"><%= @buddy[:username] %></p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-[1.5rem] bg-[#fff7ef] p-4">
+      <p class="text-sm font-semibold text-slate-900"><%= @buddy[:location] %></p>
+      <p class="mt-1 text-sm text-slate-500"><%= @buddy[:time] %></p>
+      <% if current_state[:female_only] %>
+        <p class="mt-3 text-sm text-[#ce6c20]">Female Only filter matched Carrie with a public, talkative traveler.</p>
+      <% else %>
+        <p class="mt-3 text-sm text-slate-500"><%= @buddy[:note] %></p>
+      <% end %>
+    </div>
+
+    <%= link_to "Message Buddy", chat_path, class: "mt-6 block w-full rounded-full bg-[#4f7ff0] px-4 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#416fd7]" %>
+    <%= button_to "Add to Calendar", add_calendar_path, method: :post, class: "mt-3 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+  </div>
+
+  <%= render "bottom_nav" %>
+</section>

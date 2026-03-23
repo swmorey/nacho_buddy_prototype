@@ -1,0 +1,52 @@
+<% content_for :title, "Nacho Vibe" %>
+<% @active_tab = nil %>
+
+<section class="screen-card pb-4">
+  <div class="mb-5">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Profile</p>
+    <h1 class="mt-2 text-2xl font-semibold text-slate-900">What kind of nacho buddy are you?</h1>
+  </div>
+
+  <%= form_with url: vibe_path, method: :patch, class: "space-y-5" do %>
+    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+      <p class="text-sm font-semibold text-slate-900">Conversation Style</p>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <% ["Talker", "Quiet Type"].each do |option| %>
+          <label class="cursor-pointer">
+            <input class="peer sr-only" type="radio" name="conversation_style" value="<%= option %>" <%= "checked" if current_state[:conversation_style] == option %>>
+            <span class="block rounded-full border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+      <p class="text-sm font-semibold text-slate-900">Eating Style</p>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <% ["Share Plate", "Separate Plates", "Messy Eater"].each do |option| %>
+          <label class="cursor-pointer">
+            <input class="peer sr-only" type="radio" name="eating_style" value="<%= option %>" <%= "checked" if current_state[:eating_style] == option %>>
+            <span class="block rounded-full border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+      <p class="text-sm font-semibold text-slate-900">Drinks</p>
+      <div class="mt-3 grid grid-cols-3 gap-3">
+        <% ["Beer", "Margaritas", "Water"].each do |option| %>
+          <label class="cursor-pointer">
+            <input class="peer sr-only" type="radio" name="drinks" value="<%= option %>" <%= "checked" if current_state[:drinks] == option %>>
+            <span class="block rounded-full border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between pt-1">
+      <%= link_to "Back", profile_path, class: "text-sm font-semibold text-[#ef7e2e]" %>
+      <%= submit_tag "Finish", class: "rounded-full bg-[#26a269] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,42 @@
+<% content_for :title, "Nacho Time" %>
+<% @active_tab = :feed %>
+
+<section class="screen-card pb-4">
+  <div class="mb-5">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Time</p>
+    <h1 class="mt-2 text-2xl font-semibold text-slate-900">Plan a meetup.</h1>
+    <p class="mt-2 text-sm leading-6 text-slate-500">Carrie’s host flow keeps things public and structured while traveling.</p>
+  </div>
+
+  <%= form_with url: plan_path, method: :patch, class: "space-y-4" do %>
+    <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+      <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="schedule_place">Location</label>
+      <input id="schedule_place" name="schedule_place" type="text" value="<%= current_state[:schedule_place] %>" class="mt-2 w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+    </div>
+
+    <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+      <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="schedule_time">Date & Time</label>
+      <input id="schedule_time" name="schedule_time" type="text" value="<%= current_state[:schedule_time] %>" class="mt-2 w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+    </div>
+
+    <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
+      <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="schedule_note">Your Note</label>
+      <textarea id="schedule_note" name="schedule_note" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]"><%= current_state[:schedule_note] %></textarea>
+    </div>
+
+    <details class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm" <%= "open" if current_state[:female_only] %>>
+      <summary class="cursor-pointer text-sm font-semibold text-[#476075]">+ Set Buddy Filters</summary>
+      <label class="mt-4 flex items-center justify-between rounded-2xl bg-[#fff7ef] px-4 py-3">
+        <span>
+          <span class="block text-sm font-semibold text-slate-900">Female Only</span>
+          <span class="mt-1 block text-xs text-slate-500">Carrie uses this while traveling to narrow the match pool.</span>
+        </span>
+        <input type="checkbox" name="female_only" value="1" class="h-5 w-5 rounded border-slate-300 text-[#ef7e2e] focus:ring-[#ef7e2e]" <%= "checked" if current_state[:female_only] %>>
+      </label>
+    </details>
+
+    <%= submit_tag "Pull Matchup", class: "mt-2 w-full rounded-full bg-[#26a269] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
+  <% end %>
+
+  <%= render "bottom_nav" %>
+</section>
