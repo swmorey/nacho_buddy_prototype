@@ -19,6 +19,7 @@ class PrototypeCatalog
       opportunity: "Use friendly food-avatar identity and quick selections to keep the tone low pressure.",
       cta: "Enter as Guest",
       defaults: {
+        email: "guest@nachobuddy.app",
         avatar: "avocado",
         gender: "Woman",
         home_city: "Detroit",
@@ -43,6 +44,7 @@ class PrototypeCatalog
       opportunity: "Public location cues, supportive copy, and a Female Only filter lower the risk enough to try.",
       cta: "Start Carrie Journey",
       defaults: {
+        email: "carrie@nachobuddy.app",
         avatar: "chili",
         gender: "Woman",
         home_city: "Austin",
@@ -67,6 +69,7 @@ class PrototypeCatalog
       opportunity: "Clear city filtering, honest vibe labels, and easy reviews make the weirdness feel manageable.",
       cta: "Start Leo Journey",
       defaults: {
+        email: "leo@nachobuddy.app",
         avatar: "avocado",
         gender: "Man",
         home_city: "Chicago",
@@ -151,6 +154,9 @@ class PrototypeCatalog
 
       {
         persona: template[:key],
+        auth_mode: "signup",
+        email: template[:defaults][:email],
+        social_provider: nil,
         username: random_username,
         avatar: template[:defaults][:avatar],
         gender: template[:defaults][:gender],

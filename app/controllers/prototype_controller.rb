@@ -10,12 +10,33 @@ class PrototypeController < ApplicationController
   def select_persona
     session[:prototype_state] = PrototypeCatalog.default_state_for(params[:persona])
 
-    redirect_to params[:persona].to_s == "leo" ? feed_path : profile_path
+    redirect_to welcome_path
   end
 
   def reset
     session.delete(:prototype_state)
     redirect_to root_path
+  end
+
+  def welcome
+    @auth_mode = params[:mode] == "login" ? "login" : "signup"
+  end
+
+  def start_journey
+    current_state[:auth_mode] = params[:mode] == "login" ? "login" : "signup"
+    current_state[:email] = params[:email].presence || current_state[:email]
+    persist_state!
+
+    redirect_to profile_path
+  end
+
+  def social_login
+    current_state[:auth_mode] = "social"
+    current_state[:social_provider] = params[:provider]
+    persist_state!
+
+    flash[:toast] = "#{params[:provider].to_s.titleize} login simulated."
+    redirect_to profile_path
   end
 
   def profile

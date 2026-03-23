@@ -14,6 +14,10 @@ Rails.application.routes.draw do
   post "journeys/:persona", to: "prototype#select_persona", as: :select_persona
   post "reset", to: "prototype#reset", as: :reset_prototype
 
+  get "welcome", to: "prototype#welcome"
+  post "welcome", to: "prototype#start_journey"
+  post "welcome/social/:provider", to: "prototype#social_login", as: :social_login
+
   get "profile", to: "prototype#profile"
   patch "profile", to: "prototype#update_profile"
   post "profile/reroll", to: "prototype#reroll_username", as: :reroll_username

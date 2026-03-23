@@ -6,6 +6,17 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
 
     assert_response :success
+    assert_includes response.body, "Sign up to be a Nacho Buddy"
+    assert_includes response.body, "Already have an account?"
+
+    post welcome_path, params: {
+      mode: "signup",
+      email: "carrie@nachobuddy.app",
+      password: "nachobuddy",
+      password_confirmation: "nachobuddy"
+    }
+    follow_redirect!
+
     assert_includes response.body, "Craft your food-only profile"
 
     patch profile_path, params: { avatar: "chili", gender: "Woman", home_city: "Austin" }
@@ -32,6 +43,26 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
 
     assert_response :success
+    assert_includes response.body, "Sign up to be a Nacho Buddy"
+    assert_includes response.body, "Log in"
+
+    post welcome_path, params: {
+      mode: "signup",
+      email: "leo@nachobuddy.app",
+      password: "nachobuddy",
+      password_confirmation: "nachobuddy"
+    }
+    follow_redirect!
+
+    assert_includes response.body, "Craft your food-only profile"
+
+    patch profile_path, params: { avatar: "avocado", gender: "Man", home_city: "Chicago" }
+    follow_redirect!
+    assert_includes response.body, "What kind of nacho buddy are you?"
+
+    patch vibe_path, params: { conversation_style: "Quiet Type", eating_style: "Separate Plates", drinks: "Beer" }
+    follow_redirect!
+
     assert_includes response.body, "Chicago"
     assert_includes response.body, "@spicy_dude"
 
