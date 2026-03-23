@@ -8,6 +8,38 @@ class PrototypeCatalog
   ].freeze
 
   REVIEW_TAGS = ["Friendly", "Sharing", "Topping Hog", "Late"].freeze
+  USERNAMES = [
+    "@spicy_dude",
+    "@green_bean",
+    "@queso_queen",
+    "@jalapeno_business",
+    "@nacho_average_pal",
+    "@guac_and_roll",
+    "@salsa_cowboy",
+    "@cheddar_shredder",
+    "@extra_chip",
+    "@dip_drip",
+    "@bean_there_ate_that",
+    "@mildly_spicy",
+    "@snackrobat",
+    "@crunch_captain",
+    "@plate_mate",
+    "@queso_confessional",
+    "@loaded_chip",
+    "@guac_star",
+    "@salty_situation",
+    "@hot_sauce_boss",
+    "@lime_after_lime",
+    "@cheese_whisperer",
+    "@nacho_navigator",
+    "@tortilla_thrilla",
+    "@chips_n_giggles",
+    "@crispy_companion",
+    "@sourcream_dream",
+    "@dipsy_doodle",
+    "@snack_attack_jack",
+    "@cantina_cutup"
+  ].freeze
 
   PERSONAS = {
     "guest" => {
@@ -129,9 +161,6 @@ class PrototypeCatalog
     }
   }.freeze
 
-  ADJECTIVES = %w[crispy saucy cozy extra crunchy mellow spicy tangy happy zesty].freeze
-  NOUNS = %w[chip salsa queso guac lime bite plate dip jalapeno].freeze
-
   class << self
     def avatars
       AVATARS
@@ -175,8 +204,14 @@ class PrototypeCatalog
       }
     end
 
-    def random_username
-      "@#{ADJECTIVES.sample}_#{NOUNS.sample}"
+    def usernames
+      USERNAMES
+    end
+
+    def random_username(excluding: nil)
+      options = USERNAMES - Array(excluding)
+      options = USERNAMES if options.empty?
+      options.sample
     end
 
     def feed_cities

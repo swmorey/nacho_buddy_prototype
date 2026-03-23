@@ -44,7 +44,7 @@ class PrototypeController < ApplicationController
   end
 
   def reroll_username
-    current_state[:username] = PrototypeCatalog.random_username
+    current_state[:username] = PrototypeCatalog.random_username(excluding: current_state[:username])
     persist_state!
 
     respond_to do |format|

@@ -7,6 +7,16 @@ module PrototypeHelper
     PrototypeCatalog.avatar(key)[:label]
   end
 
+  def history_link_to(label, fallback_path, direction: :back, **options)
+    data = (options.delete(:data) || {}).merge(
+      controller: [options.dig(:data, :controller), "history-nav"].compact.join(" "),
+      action: [options.dig(:data, :action), "click->history-nav##{direction}"].compact.join(" "),
+      history_nav_fallback_url_value: fallback_path
+    )
+
+    link_to label, fallback_path, **options, data: data
+  end
+
   def nav_classes(active)
     if active
       "flex flex-col items-center gap-1 text-[#ef7e2e]"

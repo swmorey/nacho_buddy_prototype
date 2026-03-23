@@ -1,6 +1,30 @@
 require "test_helper"
 
 class PrototypeFlowTest < ActionDispatch::IntegrationTest
+  test "reroll updates the username instead of advancing the flow" do
+    post select_persona_path(persona: "carrie")
+    follow_redirect!
+
+    post welcome_path, params: {
+      mode: "signup",
+      email: "carrie@nachobuddy.app",
+      password: "nachobuddy",
+      password_confirmation: "nachobuddy"
+    }
+    follow_redirect!
+
+    original_username = response.body[/@\w[\w_]+/]
+    assert original_username.present?
+
+    post reroll_username_path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+    assert_response :success
+    assert_equal "text/vnd.turbo-stream.html", response.media_type
+    assert_includes response.body, "username_panel"
+    assert_not_includes response.body, original_username
+    assert_includes response.body, "Reroll"
+  end
+
   test "carrie can host with female only filter" do
     post select_persona_path(persona: "carrie")
     follow_redirect!
@@ -18,6 +42,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
 
     assert_includes response.body, "Craft your food-only profile"
+    assert_includes response.body, "click-&gt;history-nav#back"
 
     patch profile_path, params: { avatar: "chili", gender: "Woman", home_city: "Austin" }
     follow_redirect!
@@ -55,6 +80,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
 
     assert_includes response.body, "Craft your food-only profile"
+    assert_includes response.body, "click-&gt;history-nav#back"
 
     patch profile_path, params: { avatar: "avocado", gender: "Man", home_city: "Chicago" }
     follow_redirect!
