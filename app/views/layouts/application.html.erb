@@ -23,12 +23,21 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="relative min-h-screen overflow-x-hidden bg-[#fbf2e6] text-slate-900 antialiased">
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute left-[-6rem] top-[-3rem] h-52 w-52 rounded-full bg-[#ffd7a6]/70 blur-3xl"></div>
-      <div class="absolute bottom-0 right-[-5rem] h-72 w-72 rounded-full bg-[#c6f0d8]/60 blur-3xl"></div>
-      <div class="absolute left-1/2 top-1/3 h-44 w-44 -translate-x-1/2 rounded-full bg-white/60 blur-3xl"></div>
-    </div>
+  <body class="relative min-h-screen overflow-x-hidden <%= @landing_page ? 'bg-[#111417] text-white' : 'bg-[#fbf2e6] text-slate-900' %> antialiased">
+    <% if @landing_page %>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,142,43,0.16),_transparent_34%),radial-gradient(circle_at_78%_18%,_rgba(42,163,99,0.16),_transparent_30%),linear-gradient(180deg,_#171b20_0%,_#0f1215_100%)]"></div>
+        <div class="absolute -left-20 top-16 h-72 w-72 rounded-full bg-[#ff8f2f]/12 blur-3xl"></div>
+        <div class="absolute right-[-6rem] top-1/3 h-80 w-80 rounded-full bg-[#23a15d]/10 blur-3xl"></div>
+        <div class="absolute bottom-[-5rem] left-1/3 h-72 w-72 rounded-full bg-white/6 blur-3xl"></div>
+      </div>
+    <% else %>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute left-[-6rem] top-[-3rem] h-52 w-52 rounded-full bg-[#ffd7a6]/70 blur-3xl"></div>
+        <div class="absolute bottom-0 right-[-5rem] h-72 w-72 rounded-full bg-[#c6f0d8]/60 blur-3xl"></div>
+        <div class="absolute left-1/2 top-1/3 h-44 w-44 -translate-x-1/2 rounded-full bg-white/60 blur-3xl"></div>
+      </div>
+    <% end %>
 
     <% if @show_device_frame %>
       <main class="relative mx-auto flex min-h-screen max-w-6xl items-center justify-center gap-10 px-4 py-8 lg:px-8">

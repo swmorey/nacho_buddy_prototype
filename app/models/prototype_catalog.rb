@@ -68,8 +68,25 @@ class PrototypeCatalog
     },
     "carrie" => {
       key: "carrie",
-      title: "Carrie K. Host Flow",
+      title: "Carrie K.",
+      label: "Task 1: The Host",
+      portrait: "personas/carrie.png",
       summary: "Traveling alone, she wants a public, safe, low-stakes meetup that still feels social and fun.",
+      demographic: "48, single woman",
+      location_detail: "Lives in Grand Rapids, MI but traveling to metro Atlanta for work.",
+      occupation: "Technology Sales",
+      bio: "Carrie K. is a self described road warrior and has spent the majority of her adult professional life on the road trying to generate new customers for her firm. While she is successful in business, she often finds herself missing social interactions outside of work. She considers herself an extrovert, but sometimes has difficulty making the first move in social interactions.",
+      goals: [
+        "Low pressure and time limited social interaction",
+        "Desire to avoid stigma of eating alone",
+        "Interested in trying something new",
+        "Wants to enjoy herself over nachos and take the leftovers back to her hotel room"
+      ],
+      skills: {
+        "Technical" => 0.9,
+        "Social" => 0.72,
+        "Openness to New Things" => 0.52
+      },
       emotion: "Curious at signup, worried while matching, then relieved once a buddy shows up and isn't weird.",
       pain_point: "Safety and predictability matter more than novelty while she is in an unfamiliar city.",
       opportunity: "Public location cues, supportive copy, and a Female Only filter lower the risk enough to try.",
@@ -92,8 +109,24 @@ class PrototypeCatalog
     },
     "leo" => {
       key: "leo",
-      title: "Leo R. Joiner Flow",
+      title: "Leo R.",
+      label: "Task 2: The Joiner",
+      portrait: "personas/leo.png",
       summary: "New to the city and watching his budget, Leo wants a simple way to join an affordable bite with company.",
+      demographic: "23, single man",
+      location_detail: "Lives in Chicago, IL but originally from Northport, MI.",
+      occupation: "Retail, Sporting Goods",
+      bio: "Leo R. just moved to Chicago to escape the boredom and isolation he felt living in his small hometown. While excited to grow and meet new people, Leo has struggled socially beyond occasional drinks with his coworkers. He doesn't make much money to be going out to the clubs or bars every night and hasn't had luck on dating and meetup apps.",
+      goals: [
+        "Meet new people",
+        "Avoid wasting so much money going out in pursuit of dates and new friendships",
+        "Escape the negative experience he has had using traditional dating and meetup apps"
+      ],
+      skills: {
+        "Technical" => 0.34,
+        "Social" => 0.28,
+        "Openness to New Things" => 0.82
+      },
       emotion: "Frustrated by another app at first, hopeful after the match, then quick to judge a bad nacho partner.",
       pain_point: "A mediocre first meetup could make him bounce from the app entirely.",
       opportunity: "Clear city filtering, honest vibe labels, and easy reviews make the weirdness feel manageable.",
@@ -280,6 +313,10 @@ class PrototypeCatalog
 
     def personas
       PERSONAS.values
+    end
+
+    def journey_personas
+      PERSONAS.values_at("carrie", "leo")
     end
 
     def persona(key)

@@ -4,7 +4,7 @@ class PrototypeController < ApplicationController
 
   def landing
     @show_device_frame = false
-    @personas = PrototypeCatalog.personas
+    @personas = PrototypeCatalog.journey_personas
   end
 
   def select_persona
@@ -187,6 +187,7 @@ class PrototypeController < ApplicationController
   end
 
   def set_shell_context
+    @landing_page = action_name == "landing"
     @show_device_frame = action_name != "landing"
     @journey_profile = PrototypeCatalog.persona(current_state[:persona])
   end

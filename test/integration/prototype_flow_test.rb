@@ -1,6 +1,22 @@
 require "test_helper"
 
 class PrototypeFlowTest < ActionDispatch::IntegrationTest
+  test "landing page focuses on the two research journeys" do
+    get root_path
+
+    assert_response :success
+    assert_includes response.body, "Carrie K."
+    assert_includes response.body, "Leo R."
+    assert_not_includes response.body, "Guest Walkthrough"
+    assert_includes response.body, "Task 1: The Host"
+    assert_includes response.body, "Task 2: The Joiner"
+    assert_includes response.body, "48, single woman"
+    assert_includes response.body, "23, single man"
+    assert_includes response.body, "Technology Sales"
+    assert_includes response.body, "Retail, Sporting Goods"
+    assert_not_includes response.body, "Emotional Arc"
+  end
+
   test "reroll updates the username instead of advancing the flow" do
     post select_persona_path(persona: "carrie")
     follow_redirect!
