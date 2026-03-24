@@ -1,17 +1,16 @@
 <% content_for :title, "Nacho Profile" %>
-<% @active_tab = nil %>
 
-<section class="screen-card pb-4">
+<section class="screen-card flex min-h-full flex-col pb-4">
   <div class="mb-5">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Profile</p>
     <h1 class="mt-2 text-2xl font-semibold text-slate-900">Create your Nacho Profile!</h1>
   </div>
 
-  <%= form_with url: profile_path, method: :patch, class: "space-y-5" do %>
+  <%= form_with url: profile_path, method: :patch, class: "flex flex-1 flex-col" do %>
     <div data-controller="avatar-picker"
       data-avatar-picker-avatars-value="<%= @avatars.to_json %>"
       data-avatar-picker-selected-value="<%= current_state[:avatar] %>">
-      <p class="text-sm font-semibold text-slate-900">Pick an Avatar</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Avatar</p>
       <input type="hidden" name="avatar" value="<%= current_state[:avatar] %>" data-avatar-picker-target="input">
 
       <div class="mt-3 flex items-center justify-between gap-3">
@@ -25,16 +24,16 @@
 
         <button type="button" data-action="avatar-picker#next" class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xl text-slate-500 shadow-sm">›</button>
       </div>
-
-      <p class="mt-2 text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400" data-avatar-picker-target="label"></p>
     </div>
 
-    <%= render "username_panel", state: current_state %>
+    <div class="mt-5">
+      <%= render "username_panel", state: current_state %>
+    </div>
 
-    <div>
+    <div class="mt-8">
       <p class="text-sm font-semibold text-slate-900">Gender</p>
       <div class="mt-3 space-y-3">
-        <% ["Woman", "Man", "Non-binary"].each do |option| %>
+        <% ["Woman", "Man", "Non-binary", "Prefer not to say"].each do |option| %>
           <label class="block cursor-pointer">
             <input class="peer sr-only" type="radio" name="gender" value="<%= option %>" <%= "checked" if current_state[:gender] == option %>>
             <span class="flex items-center justify-between rounded-[1.35rem] border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-sm transition peer-checked:border-[#ef7e2e] peer-checked:text-slate-900">
@@ -46,9 +45,9 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-between pt-1">
-      <%= history_link_to "Back", welcome_path, class: "text-sm font-semibold text-[#ef7e2e]" %>
-      <%= submit_tag "Continue", class: "rounded-full bg-[#26a269] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
+    <div class="mt-auto flex items-center gap-3 pt-8">
+      <%= history_link_to "Back", welcome_path, class: "flex-1 rounded-full border border-[#ffd8d8] bg-white px-4 py-3 text-center text-sm font-semibold text-[#ef4a3d] shadow-sm transition hover:border-[#ffc3c3] hover:bg-[#fff8f8]" %>
+      <%= submit_tag "Continue", class: "flex-1 rounded-full bg-[#26a269] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
     </div>
   <% end %>
 </section>

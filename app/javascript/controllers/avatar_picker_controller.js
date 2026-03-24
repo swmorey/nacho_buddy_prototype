@@ -32,6 +32,6 @@ export default class extends Controller {
     this.currentTarget.textContent = current.emoji
     this.previousPreviewTarget.textContent = previous.emoji
     this.nextPreviewTarget.textContent = next.emoji
-    this.labelTarget.textContent = current.label
+    if (this.hasLabelTarget) this.labelTarget.textContent = current.label
   }
 }

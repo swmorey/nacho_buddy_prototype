@@ -4,7 +4,16 @@ class PrototypeCatalog
     { key: "chili", emoji: "🌶️", label: "Chili" },
     { key: "lime", emoji: "🍋", label: "Lime" },
     { key: "olive", emoji: "🫒", label: "Olive" },
-    { key: "cheese", emoji: "🧀", label: "Cheese" }
+    { key: "cheese", emoji: "🧀", label: "Cheese" },
+    { key: "taco", emoji: "🌮", label: "Taco" },
+    { key: "beer", emoji: "🍺", label: "Beer" },
+    { key: "margarita", emoji: "🍹", label: "Margarita" },
+    { key: "beans", emoji: "🫘", label: "Beans" },
+    { key: "cactus", emoji: "🌵", label: "Cactus" },
+    { key: "pirate", emoji: "🏴‍☠️", label: "Pirate" },
+    { key: "parrot", emoji: "🦜", label: "Parrot" },
+    { key: "skull", emoji: "☠️", label: "Skull" },
+    { key: "pretzel", emoji: "🥨", label: "Snack Pirate" }
   ].freeze
 
   REVIEW_TAGS = ["Friendly", "Sharing", "Topping Hog", "Late"].freeze

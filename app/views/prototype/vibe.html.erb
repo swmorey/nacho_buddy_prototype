@@ -1,5 +1,4 @@
 <% content_for :title, "Nacho Vibe" %>
-<% @active_tab = nil %>
 
 <section class="screen-card pb-4">
   <div class="mb-5">
@@ -44,9 +43,9 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-between pt-1">
-      <%= history_link_to "Back", profile_path, class: "text-sm font-semibold text-[#ef7e2e]" %>
-      <%= submit_tag "Finish", class: "rounded-full bg-[#26a269] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
+    <div class="flex items-center gap-3 pt-1">
+      <%= history_link_to "Back", profile_path, class: "flex-1 rounded-full border border-[#ffd8d8] bg-white px-4 py-3 text-center text-sm font-semibold text-[#ef4a3d] shadow-sm transition hover:border-[#ffc3c3] hover:bg-[#fff8f8]" %>
+      <%= submit_tag "Finish", class: "flex-1 rounded-full bg-[#26a269] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>
     </div>
   <% end %>
 </section>

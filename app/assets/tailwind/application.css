@@ -32,9 +32,33 @@ summary::-webkit-details-marker {
   animation: screen-in 320ms ease-out;
 }
 
+.prototype-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  overflow-y: auto;
+  padding: 1rem;
+  scrollbar-gutter: stable both-edges;
+}
+
+.prototype-shell-mobile-lens {
+  display: block;
+}
+
+.prototype-shell-sidebar {
+  display: none;
+}
+
+.prototype-shell-stage {
+  width: 100%;
+}
+
 .iphone-frame {
   position: relative;
-  width: clamp(19.75rem, 25vw, 22.75rem);
+  width: min(22.75rem, calc((100dvh - 2.5rem) / 2.18), calc(100dvw - 2rem));
+  min-width: 20rem;
   border-radius: 3rem;
   background: linear-gradient(180deg, #101114 0%, #292c32 100%);
   padding: 0.72rem;
@@ -44,8 +68,10 @@ summary::-webkit-details-marker {
 .iphone-screen {
   position: relative;
   display: flex;
-  height: clamp(39.5rem, calc(100vh - 5.5rem), 44.5rem);
-  min-height: clamp(39.5rem, calc(100vh - 5.5rem), 44.5rem);
+  width: 100%;
+  aspect-ratio: 390 / 844;
+  height: auto;
+  min-height: 0;
   flex-direction: column;
   overflow: hidden;
   border-radius: 2.45rem;
@@ -82,14 +108,32 @@ summary::-webkit-details-marker {
   background: rgba(15, 23, 42, 0.9);
 }
 
-@media (max-height: 760px) {
-  .iphone-frame {
-    width: clamp(18.75rem, 24vw, 21.5rem);
+@media (min-width: 90rem) {
+  .prototype-shell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 1.5rem 2rem;
   }
 
-  .iphone-screen {
-    height: clamp(36.5rem, calc(100vh - 4.5rem), 40rem);
-    min-height: clamp(36.5rem, calc(100vh - 4.5rem), 40rem);
+  .prototype-shell-mobile-lens {
+    display: none;
+  }
+
+  .prototype-shell-sidebar {
+    display: block;
+  }
+
+  .prototype-shell-stage {
+    width: auto;
+  }
+}
+
+@media (max-height: 760px) {
+  .iphone-frame {
+    width: min(21.5rem, calc((100dvh - 2rem) / 2.14), calc(100dvw - 1.5rem));
   }
 }
 

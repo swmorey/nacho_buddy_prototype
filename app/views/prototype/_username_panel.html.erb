@@ -2,10 +2,7 @@
   <div class="rounded-[1.5rem] border border-slate-200 bg-white px-4 py-3 shadow-sm">
     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Username</p>
     <div class="mt-2 flex items-center justify-between gap-3">
-      <div>
-        <p class="text-lg font-semibold text-slate-900"><%= state[:username] %></p>
-        <p class="text-xs text-slate-500">Food-only identity. No real photos.</p>
-      </div>
+      <p class="text-lg font-semibold text-slate-900"><%= state[:username] %></p>
 
       <%= button_tag "Reroll",
         type: "submit",
