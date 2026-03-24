@@ -44,7 +44,8 @@ summary::-webkit-details-marker {
 .iphone-screen {
   position: relative;
   display: flex;
-  min-height: 49rem;
+  height: min(49rem, calc(100vh - 4rem));
+  min-height: min(49rem, calc(100vh - 4rem));
   flex-direction: column;
   overflow: hidden;
   border-radius: 2.7rem;

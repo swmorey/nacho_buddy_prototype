@@ -30,15 +30,13 @@ module PrototypeHelper
 
     case name
     when :feed
-      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M9 17h6"/><rect x="3" y="4" width="18" height="16" rx="4"/></svg>))
-    when :match
-      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l8 8"/><path d="M16 8l-8 8"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg>))
+      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/></svg>))
+    when :meets
+      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3.5V7"/><path d="M16 3.5V7"/><path d="M4 10h16"/></svg>))
     when :chat
       raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v5A3.5 3.5 0 0 1 15.5 15H11l-4 4v-4.5A3.5 3.5 0 0 1 5 11.5z"/></svg>))
-    when :review
-      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.2l5-.7z"/></svg>))
-    when :plus
-      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>))
+    when :profile
+      raw(%(<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="#{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c1.3-3.1 4-4.7 6.5-4.7 2.6 0 5.3 1.6 6.5 4.7"/></svg>))
     else
       ""
     end

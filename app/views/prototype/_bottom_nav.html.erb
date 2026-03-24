@@ -1,13 +1,13 @@
-<nav class="mt-6 rounded-[1.7rem] border border-slate-200/80 bg-white/90 px-3 py-3 shadow-sm">
+<nav class="rounded-[1.7rem] border border-slate-200/80 bg-white/95 px-3 py-3 shadow-[0_10px_30px_rgba(15,23,42,0.08)] backdrop-blur-sm">
   <div class="grid grid-cols-4 items-end text-[10px] font-semibold">
     <%= link_to feed_path, class: nav_classes(@active_tab == :feed) do %>
       <%= nav_icon(:feed, active: @active_tab == :feed) %>
       <span>Feed</span>
     <% end %>
 
-    <%= link_to match_path, class: nav_classes(@active_tab == :match) do %>
-      <%= nav_icon(:match, active: @active_tab == :match) %>
-      <span>Buddy</span>
+    <%= link_to match_path, class: nav_classes(@active_tab == :meets) do %>
+      <%= nav_icon(:meets, active: @active_tab == :meets) %>
+      <span>Meets</span>
     <% end %>
 
     <%= link_to chat_path, class: nav_classes(@active_tab == :chat) do %>
@@ -15,9 +15,9 @@
       <span>Chat</span>
     <% end %>
 
-    <%= link_to review_path, class: nav_classes(@active_tab == :review) do %>
-      <%= nav_icon(:review, active: @active_tab == :review) %>
-      <span>Review</span>
+    <%= link_to profile_path, class: nav_classes(@active_tab == :profile) do %>
+      <%= nav_icon(:profile, active: @active_tab == :profile) %>
+      <span>Profile</span>
     <% end %>
   </div>
 </nav>

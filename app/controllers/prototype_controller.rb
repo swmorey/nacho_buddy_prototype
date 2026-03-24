@@ -62,7 +62,6 @@ class PrototypeController < ApplicationController
   def update_profile
     current_state[:avatar] = params[:avatar].presence || current_state[:avatar]
     current_state[:gender] = params[:gender].presence || current_state[:gender]
-    current_state[:home_city] = params[:home_city].presence || current_state[:home_city]
     persist_state!
 
     redirect_to vibe_path
@@ -81,6 +80,7 @@ class PrototypeController < ApplicationController
   end
 
   def feed
+    @active_tab = :feed
     @cities = PrototypeCatalog.feed_cities
     @feed_items = PrototypeCatalog.feed_items_for(current_state[:selected_city])
   end
@@ -93,6 +93,7 @@ class PrototypeController < ApplicationController
   end
 
   def plan
+    @active_tab = :meets
   end
 
   def save_plan
@@ -121,6 +122,7 @@ class PrototypeController < ApplicationController
   end
 
   def match
+    @active_tab = :meets
     @buddy = current_buddy
   end
 
@@ -139,6 +141,7 @@ class PrototypeController < ApplicationController
   end
 
   def review
+    @active_tab = :meets
     @buddy = current_buddy
     @review_tags = PrototypeCatalog.review_tags
   end

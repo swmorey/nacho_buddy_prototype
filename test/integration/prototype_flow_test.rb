@@ -41,16 +41,18 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     }
     follow_redirect!
 
-    assert_includes response.body, "Craft your food-only profile"
+    assert_includes response.body, "Create your Nacho Profile!"
     assert_includes response.body, "click-&gt;history-nav#back"
+    assert_not_includes response.body, "Home Base"
 
-    patch profile_path, params: { avatar: "chili", gender: "Woman", home_city: "Austin" }
+    patch profile_path, params: { avatar: "chili", gender: "Woman" }
     follow_redirect!
-    assert_includes response.body, "What kind of nacho buddy are you?"
+    assert_includes response.body, "What kind of Nacho Buddy are you?"
 
     patch vibe_path, params: { conversation_style: "Talker", eating_style: "Share Plate", drinks: "Margaritas" }
     follow_redirect!
-    assert_includes response.body, "Discover who is up for a bite."
+    assert_includes response.body, "Nacho Feed"
+    assert_includes response.body, "Austin, TX"
 
     get plan_path
     assert_includes response.body, "+ Set Buddy Filters"
@@ -60,7 +62,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.body, "@queso_queen"
-    assert_includes response.body, "Female Only filter matched Carrie"
+    assert_includes response.body, "Hotel Cantina"
   end
 
   test "leo can join spicy dude and leave a review" do
@@ -79,18 +81,21 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     }
     follow_redirect!
 
-    assert_includes response.body, "Craft your food-only profile"
+    assert_includes response.body, "Create your Nacho Profile!"
     assert_includes response.body, "click-&gt;history-nav#back"
+    assert_not_includes response.body, "Home Base"
 
-    patch profile_path, params: { avatar: "avocado", gender: "Man", home_city: "Chicago" }
+    patch profile_path, params: { avatar: "avocado", gender: "Man" }
     follow_redirect!
-    assert_includes response.body, "What kind of nacho buddy are you?"
+    assert_includes response.body, "What kind of Nacho Buddy are you?"
 
     patch vibe_path, params: { conversation_style: "Quiet Type", eating_style: "Separate Plates", drinks: "Beer" }
     follow_redirect!
 
-    assert_includes response.body, "Chicago"
+    assert_includes response.body, "Chicago, IL"
     assert_includes response.body, "@spicy_dude"
+    assert_includes response.body, "@jalapeno_business"
+    assert_includes response.body, "@mildly_spicy"
 
     get buddy_details_path(slug: "spicy_dude")
     assert_includes response.body, "Join Buddy"

@@ -4,40 +4,46 @@
 <section class="screen-card pb-4">
   <div class="mb-5">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Profile</p>
-    <h1 class="mt-2 text-2xl font-semibold text-slate-900">Craft your food-only profile.</h1>
-    <p class="mt-2 text-sm leading-6 text-slate-500">Carrie starts with Chili because the host path needs a confident, visible avatar.</p>
+    <h1 class="mt-2 text-2xl font-semibold text-slate-900">Create your Nacho Profile!</h1>
   </div>
 
   <%= form_with url: profile_path, method: :patch, class: "space-y-5" do %>
-    <div>
-      <p class="text-sm font-semibold text-slate-900">Pick an avatar</p>
-      <div class="mt-3 grid grid-cols-5 gap-3">
-        <% @avatars.each do |avatar| %>
-          <label class="cursor-pointer">
-            <input class="peer sr-only" type="radio" name="avatar" value="<%= avatar[:key] %>" <%= "checked" if current_state[:avatar] == avatar[:key] %>>
-            <span class="flex h-14 items-center justify-center rounded-[1.4rem] border border-slate-200 bg-white text-2xl shadow-sm transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff4e8] peer-checked:shadow-[0_10px_25px_rgba(239,126,46,0.18)]">
-              <%= avatar[:emoji] %>
-            </span>
-            <span class="mt-2 block text-center text-[11px] font-semibold text-slate-500"><%= avatar[:label] %></span>
-          </label>
-        <% end %>
+    <div data-controller="avatar-picker"
+      data-avatar-picker-avatars-value="<%= @avatars.to_json %>"
+      data-avatar-picker-selected-value="<%= current_state[:avatar] %>">
+      <p class="text-sm font-semibold text-slate-900">Pick an Avatar</p>
+      <input type="hidden" name="avatar" value="<%= current_state[:avatar] %>" data-avatar-picker-target="input">
+
+      <div class="mt-3 flex items-center justify-between gap-3">
+        <button type="button" data-action="avatar-picker#previous" class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xl text-slate-500 shadow-sm">‹</button>
+
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-[1.3rem] bg-white text-2xl text-slate-300 shadow-sm" data-avatar-picker-target="previousPreview"></div>
+          <div class="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border-2 border-[#ef7e2e] bg-white text-3xl shadow-sm" data-avatar-picker-target="current"></div>
+          <div class="flex h-12 w-12 items-center justify-center rounded-[1.3rem] bg-white text-2xl text-slate-300 shadow-sm" data-avatar-picker-target="nextPreview"></div>
+        </div>
+
+        <button type="button" data-action="avatar-picker#next" class="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-xl text-slate-500 shadow-sm">›</button>
       </div>
+
+      <p class="mt-2 text-center text-xs font-semibold uppercase tracking-[0.18em] text-slate-400" data-avatar-picker-target="label"></p>
     </div>
 
     <%= render "username_panel", state: current_state %>
 
-    <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
-      <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="gender">Gender</label>
-      <select id="gender" name="gender" class="mt-2 w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+    <div>
+      <p class="text-sm font-semibold text-slate-900">Gender</p>
+      <div class="mt-3 space-y-3">
         <% ["Woman", "Man", "Non-binary"].each do |option| %>
-          <option value="<%= option %>" <%= "selected" if current_state[:gender] == option %>><%= option %></option>
+          <label class="block cursor-pointer">
+            <input class="peer sr-only" type="radio" name="gender" value="<%= option %>" <%= "checked" if current_state[:gender] == option %>>
+            <span class="flex items-center justify-between rounded-[1.35rem] border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-sm transition peer-checked:border-[#ef7e2e] peer-checked:text-slate-900">
+              <span><%= option %></span>
+              <span class="text-[#ef7e2e] opacity-0 transition peer-checked:opacity-100">✓</span>
+            </span>
+          </label>
         <% end %>
-      </select>
-    </div>
-
-    <div class="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm">
-      <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400" for="home_city">Home Base</label>
-      <input id="home_city" name="home_city" type="text" value="<%= current_state[:home_city] %>" class="mt-2 w-full rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-medium text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+      </div>
     </div>
 
     <div class="flex items-center justify-between pt-1">
