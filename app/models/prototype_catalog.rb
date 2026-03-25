@@ -166,7 +166,6 @@ class PrototypeCatalog
         selected_city: "Detroit",
         schedule_place: "Hotel Cantina",
         schedule_time: "Today, 7:00 PM",
-        schedule_note: "Public lobby meetup with a quick exit if the vibe is off.",
         selected_buddy_slug: "green_bean",
         review_score: "4",
         review_tags: ["Friendly"]
@@ -186,8 +185,7 @@ class PrototypeCatalog
       goals: [
         "Low pressure and time limited social interaction",
         "Desire to avoid stigma of eating alone",
-        "Interested in trying something new",
-        "Wants to enjoy herself over nachos and take the leftovers back to her hotel room"
+        "Interested in trying something new"
       ],
       skills: {
         "Technical" => 0.9,
@@ -197,7 +195,7 @@ class PrototypeCatalog
       emotion: "Curious at signup, worried while matching, then relieved once a buddy shows up and isn't weird.",
       pain_point: "Safety and predictability matter more than novelty while she is in an unfamiliar city.",
       opportunity: "Public location cues, supportive copy, and a Female Only filter lower the risk enough to try.",
-      cta: "Start Carrie Journey",
+      cta: "Start Journey",
       defaults: {
         email: "carrie@nachobuddy.app",
         avatar: "chili",
@@ -207,10 +205,9 @@ class PrototypeCatalog
         drinks: "no_alcohol",
         energy_level: "low_key",
         meetup_pace: "quick_bite",
-        selected_city: "Austin",
-        schedule_place: "Hotel Cantina",
+        selected_city: "Atlanta",
+        schedule_place: "Hotel Valencia Lounge",
         schedule_time: "Today, 7:00 PM",
-        schedule_note: "Lobby bar meetup before heading upstairs. Quick and public.",
         selected_buddy_slug: "queso_queen",
         review_score: "5",
         review_tags: ["Friendly", "Sharing"]
@@ -240,7 +237,7 @@ class PrototypeCatalog
       emotion: "Frustrated by another app at first, hopeful after the match, then quick to judge a bad nacho partner.",
       pain_point: "A mediocre first meetup could make him bounce from the app entirely.",
       opportunity: "Clear city filtering, honest vibe labels, and easy reviews make the weirdness feel manageable.",
-      cta: "Start Leo Journey",
+      cta: "Start Journey",
       defaults: {
         email: "leo@nachobuddy.app",
         avatar: "avocado",
@@ -253,7 +250,6 @@ class PrototypeCatalog
         selected_city: "Chicago",
         schedule_place: "Macho Nacho Cantina",
         schedule_time: "Today, 8:30 PM",
-        schedule_note: "Quick meetup near the downtown hotel district.",
         selected_buddy_slug: "spicy_dude",
         review_score: "2",
         review_tags: ["Topping Hog", "Late"]
@@ -377,15 +373,6 @@ class PrototypeCatalog
     ["conversation_flexible", "plate_flexible", "drink_whatever", "low_key", "pace_flexible"]
   ].freeze
 
-  GENERATED_NOTES = [
-    "Looking for an easy public meetup with a quick plate and no pressure to linger.",
-    "Down for relaxed conversation, a shared appetizer, and a straightforward split.",
-    "Traveling through town and mostly wants a friendly bite before heading back out.",
-    "Prefers crowded, public spots where finding the table is easy and the vibe stays casual.",
-    "Trying the app for the story and hoping the nachos are better than average.",
-    "Mostly here for chips, queso, and a low-stakes reason to meet someone new."
-  ].freeze
-
   GENERATED_MESSAGES = [
     "I grabbed a spot near the window if you want to head over.",
     "I’m by the host stand in a denim jacket.",
@@ -419,7 +406,6 @@ class PrototypeCatalog
       address: "21 Clark St, Chicago, IL",
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
-      note: "Laid-back pub nachos before the evening rush.",
       vibe: ["quiet", "share_plate", "drink_whatever", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "Already grabbed a booth by the window."
@@ -434,7 +420,6 @@ class PrototypeCatalog
       address: "14 Main St, Detroit, MI",
       time: "Today, 6:30 PM",
       badge: "4.8 Rating",
-      note: "Happy hour nachos before trivia. Easy split if the bar is packed.",
       vibe: ["conversation_flexible", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
       review_tags: ["Friendly", "Sharing"],
       message: "Hey! Grab the high-top by the front window."
@@ -449,7 +434,6 @@ class PrototypeCatalog
       address: "123 Taco St, Chicago, IL",
       time: "Today, 8:30 PM",
       badge: "98% Match",
-      note: "Traveling solo, wants cheap nachos, and does not mind a little chaos.",
       vibe: ["talker", "messy_eater", "lets_party", "up_for_laughs", "hang_a_while"],
       review_tags: ["Topping Hog", "Late"],
       message: "Hey! I'm waiting at the bar. Look for the red shirt!"
@@ -464,7 +448,6 @@ class PrototypeCatalog
       address: "77 Lake St, Chicago, IL",
       time: "Today, 8:15 PM",
       badge: "4.7 Rating",
-      note: "Prefers bar nachos and light conversation after work.",
       vibe: ["talker", "separate_plates", "drink_whatever", "up_for_laughs", "quick_bite"],
       review_tags: ["Friendly"],
       message: "I’m at the corner table near the neon sign."
@@ -479,7 +462,6 @@ class PrototypeCatalog
       address: "8 Wacker Dr, Chicago, IL",
       time: "Tomorrow, 6:45 PM",
       badge: "92% Match",
-      note: "A scenic plate-share meetup with plenty of easy exits.",
       vibe: ["quiet", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
       review_tags: ["Sharing"],
       message: "Meet me upstairs near the heaters."
@@ -494,7 +476,6 @@ class PrototypeCatalog
       address: "210 W Lake St, Chicago, IL",
       time: "Tonight, 6:40 PM",
       badge: "4.8 Rating",
-      note: "Low-key chips and salsa meetup before catching the train home.",
       vibe: ["quiet", "separate_plates", "no_alcohol", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "I grabbed the back booth near the plants."
@@ -509,7 +490,6 @@ class PrototypeCatalog
       address: "318 N State St, Chicago, IL",
       time: "Tomorrow, 7:20 PM",
       badge: "95% Match",
-      note: "Passing through downtown and happy with a quick order and one drink.",
       vibe: ["talker", "share_plate", "drink_whatever", "up_for_laughs", "hang_a_while"],
       review_tags: ["Friendly"],
       message: "I’m near the patio heaters by the host stand."
@@ -519,12 +499,11 @@ class PrototypeCatalog
       username: "@queso_queen",
       avatar: "cheese",
       gender: "Woman",
-      city: "Austin",
-      location: "Hotel Cantina",
-      address: "401 Congress Ave, Austin, TX",
+      city: "Atlanta",
+      location: "Hotel Valencia Lounge",
+      address: "200 Peachtree Rd NE, Atlanta, GA",
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
-      note: "Prefers public hotel bars and friendly, talkative meetups while traveling for work.",
       vibe: ["talker", "share_plate", "no_alcohol", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "I’m at the lobby lounge in the yellow jacket. Public spot, easy to find."
@@ -539,7 +518,6 @@ class PrototypeCatalog
       address: "205 Congress Ave, Austin, TX",
       time: "Tomorrow, 7:30 PM",
       badge: "4.6 Rating",
-      note: "Works late, wants a fast meetup and a full plate of loaded chips.",
       vibe: ["talker", "messy_eater", "drink_whatever", "up_for_laughs", "quick_bite"],
       review_tags: ["Late"],
       message: "I’m just getting seated now."
@@ -554,7 +532,6 @@ class PrototypeCatalog
       address: "9 Woodward Ave, Detroit, MI",
       time: "Tomorrow, 7:15 PM",
       badge: "4.5 Rating",
-      note: "Cheap pub nachos and sports on in the background.",
       vibe: ["conversation_flexible", "separate_plates", "drink_whatever", "low_key", "hang_a_while"],
       review_tags: ["Friendly"],
       message: "I’m posted up by the TV wall."
@@ -622,7 +599,6 @@ class PrototypeCatalog
         schedule_day: schedule_day,
         schedule_slot: schedule_slot,
         schedule_time: template[:defaults][:schedule_time],
-        schedule_note: template[:defaults][:schedule_note],
         included_genders: GENDER_OPTIONS,
         meetup_established: false,
         meetup_mode: nil,
@@ -867,7 +843,6 @@ class PrototypeCatalog
               address: venue[:address],
               time: "#{SCHEDULE_DAYS[seed % SCHEDULE_DAYS.length]}, #{SCHEDULE_SLOTS[seed % SCHEDULE_SLOTS.length]}",
               badge: seed.even? ? "#{90 + (seed % 9)}% Match" : "4.#{5 + (seed % 5)} Rating",
-              note: GENERATED_NOTES[seed % GENERATED_NOTES.length],
               vibe: vibe,
               review_tags: generated_review_tags_for(vibe),
               message: GENERATED_MESSAGES[seed % GENERATED_MESSAGES.length]
@@ -953,42 +928,42 @@ class PrototypeCatalog
         {
           key: :enter,
           title: "Enter Carrie's story",
-          body: "Use sign up, social login, or log in to start the host journey."
+          body: "On the welcome screen, choose any way into the app, then continue into Carrie's setup flow."
         },
         {
           key: :profile,
           title: "Build the profile",
-          body: "Choose the chili avatar, keep the food-based identity, and finish the basic profile setup."
+          body: "On Create your Nacho Profile!, choose an avatar, set the profile details how Carrie wants them, and click Continue."
         },
         {
           key: :vibe,
           title: "Set the vibe",
-          body: "Make Carrie a talker and choose the rest of the compatibility settings for a safe, low-pressure meetup."
+          body: "On What kind of Nacho Buddy are you?, choose the vibe settings Carrie wants and click Continue to reach the feed."
         },
         {
           key: :host_from_feed,
           title: "Open the host flow",
-          body: "Stay in Austin and tap the orange + button in the feed to plan a meetup."
+          body: "From the Nacho Feed, tap the floating orange + button to open Plan a meetup."
         },
         {
           key: :set_filters,
           title: "Set the meetup",
-          body: "Choose Hotel Cantina, pick a real time, and narrow Buddy Filters so only the genders Carrie wants to include stay checked."
+          body: "In Plan a meetup, choose the meetup location and time, open + Set Buddy Filters if needed, adjust the included genders to Carrie's liking, and click Post Meetup."
         },
         {
           key: :wait_for_match,
           title: "Watch for a match",
-          body: "After posting the meetup, stay on the feed. When the match alert appears, open the meetup and message your buddy."
+          body: "After posting, stay on the feed. When the match alert appears near the top of the screen, click Open meetup and message buddy."
         },
         {
           key: :coordinate,
           title: "Coordinate in chat",
-          body: "Use the chat to confirm where Carrie is meeting and how the buddy can spot her in a public space."
+          body: "From the meetup screen, open chat if needed, send the first message in the reply box, and use chat to coordinate the meetup details."
         },
         {
           key: :review_meetup,
           title: "Finish and review",
-          body: "After the meetup, mark it finished and leave a quick review so the app captures how the buddy experience went."
+          body: "After the first chat message is sent, click Mark Meetup Finished, choose the review tags that fit the meetup, and submit the review to complete the journey."
         }
       ]
     end
@@ -998,37 +973,37 @@ class PrototypeCatalog
         {
           key: :enter,
           title: "Enter Leo's story",
-          body: "Use sign up, social login, or log in to start the joiner journey."
+          body: "On the welcome screen, choose any way into the app, then continue into Leo's setup flow."
         },
         {
           key: :profile,
           title: "Build the profile",
-          body: "Pick a food avatar and finish the basic profile so Leo can start browsing meetups."
+          body: "On Create your Nacho Profile!, choose an avatar, set the profile details how Leo wants them, and click Continue."
         },
         {
           key: :vibe,
           title: "Set the vibe",
-          body: "Choose Leo's compatibility settings so the feed can rank the best Chicago matches first."
+          body: "On What kind of Nacho Buddy are you?, choose the vibe settings Leo wants and click Continue so the feed can rank compatible matches."
         },
         {
           key: :discover,
           title: "Search the feed",
-          body: "Keep Chicago selected, or search Chicago or 312, so Leo can browse local meetups."
+          body: "On Nacho Feed, use the search box if needed, click Search, and browse the available meetups."
         },
         {
           key: :inspect_buddy,
           title: "Inspect the buddy",
-          body: "Open @spicy_dude at Macho Nacho Cantina, check the vibe, and decide whether to join."
+          body: "Open any meetup card from the feed, review the vibe details, and click Join Buddy when Leo finds a good fit."
         },
         {
           key: :join_and_chat,
           title: "Join and coordinate",
-          body: "Tap Join Buddy, then use chat to find the meetup and confirm you're heading in."
+          body: "After joining, open chat if needed, send the first message in the reply box, and use chat to confirm the meetup is happening."
         },
         {
           key: :leave_review,
           title: "Leave a review",
-          body: "After the meal, tag the experience with labels like Friendly, Sharing, Topping Hog, or Late."
+          body: "After the first chat message is sent, click Mark Meetup Finished, choose the review tags that fit the meetup, and submit the review."
         }
       ]
     end

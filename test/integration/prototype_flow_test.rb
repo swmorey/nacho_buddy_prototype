@@ -78,8 +78,8 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     }
     follow_redirect!
     assert_includes response.body, "Nacho Feed"
-    assert_includes response.body, "Austin, TX"
-    assert_includes response.body, "Hotel Cantina"
+    assert_includes response.body, "Atlanta, GA"
+    assert_includes response.body, "Hotel Valencia Lounge"
     assert_includes response.body, "% Match"
     assert_not_includes response.body, "Rating"
 
@@ -95,10 +95,9 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Prefer not to say"
 
     patch plan_path, params: {
-      schedule_place: "Hotel Cantina",
+      schedule_place: "Hotel Valencia Lounge",
       schedule_day: "Today",
       schedule_slot: "7:15 PM",
-      schedule_note: "Public lobby meetup.",
       included_genders: ["Woman"]
     }
     follow_redirect!
@@ -107,7 +106,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Nacho Feed"
     assert_includes response.body, "You’ve got a match."
     assert_includes response.body, "@queso_queen"
-    assert_includes response.body, "Hotel Cantina"
+    assert_includes response.body, "Hotel Valencia Lounge"
     assert_includes response.body, "Today, 7:15 PM"
     assert_includes response.body, "Open meetup and message buddy"
 
@@ -115,12 +114,12 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Next step: message your buddy"
 
     get chat_path
-    assert_not_includes response.body, "Mark Meetup Finished"
+    assert_not_includes response.body, "action=\"/chat/complete\""
 
     post reply_chat_path, params: { message_text: "I just got to the lobby bar." }
     follow_redirect!
     assert_includes response.body, "I just got to the lobby bar."
-    assert_includes response.body, "Mark Meetup Finished"
+    assert_includes response.body, "action=\"/chat/complete\""
   end
 
   test "leo can join spicy dude and leave a review" do
@@ -197,7 +196,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_includes response.body, "Journey Complete"
     assert_includes response.body, "Return to Landing Page"
-    assert_includes response.body, "Start Leo Journey"
+    assert_includes response.body, "Start Journey"
   end
 
   test "feed ranking changes when vibe preferences change" do

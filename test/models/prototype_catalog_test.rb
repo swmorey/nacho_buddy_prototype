@@ -100,7 +100,7 @@ class PrototypeCatalogTest < ActiveSupport::TestCase
 
     assert_equal 8, guide[:steps].length
     assert_equal "Set the meetup", guide[:steps][guide[:current_index]][:title]
-    assert_includes guide[:steps][guide[:current_index]][:body], "Hotel Cantina"
+    assert_includes guide[:steps][guide[:current_index]][:body], "Post Meetup"
     assert_includes guide[:steps][guide[:current_index]][:body], "Buddy Filters"
     assert_equal "Watch for a match", matched_guide[:steps][matched_guide[:current_index]][:title]
     assert_equal "Finish and review", messaged_guide[:steps][messaged_guide[:current_index]][:title]
@@ -114,9 +114,9 @@ class PrototypeCatalogTest < ActiveSupport::TestCase
     review_guide = PrototypeCatalog.journey_guide_for("leo", state, "review")
 
     assert_equal "Inspect the buddy", join_guide[:steps][join_guide[:current_index]][:title]
-    assert_includes join_guide[:steps][join_guide[:current_index]][:body], "@spicy_dude"
+    assert_includes join_guide[:steps][join_guide[:current_index]][:body], "Join Buddy"
     assert_equal "Leave a review", chatted_guide[:steps][chatted_guide[:current_index]][:title]
     assert_equal "Leave a review", review_guide[:steps][review_guide[:current_index]][:title]
-    assert_includes review_guide[:steps][review_guide[:current_index]][:body], "Topping Hog"
+    assert_includes review_guide[:steps][review_guide[:current_index]][:body], "Mark Meetup Finished"
   end
 end

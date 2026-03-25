@@ -39,8 +39,6 @@
       <% end %>
     </div>
 
-    <p class="mt-5 text-sm leading-6 text-slate-500"><%= @buddy[:note] %></p>
-
     <div class="mt-6 flex items-center gap-3">
       <%= history_link_to "Back", feed_path, class: "flex-1 rounded-full border border-[#ffd8d8] px-4 py-3 text-center text-sm font-semibold text-[#ef4a3d]" %>
       <%= button_to "Join Buddy", join_buddy_path(slug: @buddy[:slug]), method: :post, class: "flex-1 rounded-full bg-[#26a269] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1c8c59]" %>

@@ -122,7 +122,6 @@ class PrototypeController < ApplicationController
     current_state[:schedule_day] = params[:schedule_day].presence || current_state[:schedule_day]
     current_state[:schedule_slot] = params[:schedule_slot].presence || current_state[:schedule_slot]
     current_state[:schedule_time] = [current_state[:schedule_day], current_state[:schedule_slot]].join(", ")
-    current_state[:schedule_note] = params[:schedule_note].presence || current_state[:schedule_note]
     current_state[:included_genders] = Array(params[:included_genders]).reject(&:blank?).presence || PrototypeCatalog.gender_options
     candidate = PrototypeCatalog.match_candidate_for(
       current_state[:selected_city],
