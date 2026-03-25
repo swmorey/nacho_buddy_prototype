@@ -1,24 +1,40 @@
-# README
+# NachoBuddy Prototype
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+NachoBuddy is a Ruby on Rails interactive prototype for a social app built around low-stakes nacho meetups. This repo is a storytelling prototype, not a production application.
 
-Things you may want to cover:
+The experience is centered on two research-backed journeys:
+- Carrie K., a traveler who wants to host a public, safe meetup.
+- Leo R., a newcomer to a city looking for an affordable social connection.
 
-* Ruby version
+## Stack
 
-* System dependencies
+- Ruby on Rails
+- Hotwire (Turbo + Stimulus)
+- Tailwind CSS
 
-* Configuration
+## Running Locally
 
-* Database creation
+```bash
+bundle install
+bin/rails db:prepare
+bin/dev
+```
 
-* Database initialization
+Then open `http://localhost:3000`.
 
-* How to run the test suite
+## Tests
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+bin/rails test
+bin/rails zeitwerk:check
+bin/rails tailwindcss:build
+```
 
-* Deployment instructions
+## Deployment
 
-* ...
+The app includes a `Procfile` and is structured to be deployable on Dokku or a similar Rails-friendly host.
+
+## Notes
+
+- Persona research PDFs and wireframe reference images are intentionally not included in version control.
+- Persona illustrations in `app/assets/images/personas/` are part of the prototype presentation.

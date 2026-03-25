@@ -7,6 +7,11 @@
 # Ignore bundler config.
 /.bundle
 
+# Ignore OS/editor clutter.
+.DS_Store
+/.idea
+/.vscode
+
 # Ignore all environment files.
 /.env*
 
