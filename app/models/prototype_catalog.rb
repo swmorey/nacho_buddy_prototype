@@ -982,7 +982,7 @@ class PrototypeCatalog
         {
           key: :coordinate,
           title: "Coordinate in chat",
-          body: "From the meetup screen, open chat, send the first message, and use chat to coordinate the meetup details."
+          body: "From the meetup screen, open chat and use it to coordinate the meetup details."
         },
         {
           key: :review_meetup,
@@ -1022,7 +1022,7 @@ class PrototypeCatalog
         {
           key: :join_and_chat,
           title: "Join and coordinate",
-          body: "After joining, open chat, send the first message, and use chat to confirm the meetup is happening."
+          body: "After joining, open chat and use it to coordinate the meetup details."
         },
         {
           key: :leave_review,

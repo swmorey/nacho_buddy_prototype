@@ -44,7 +44,7 @@
         <div class="prototype-shell-mobile-lens w-full max-w-[26rem]">
           <div class="mb-3 space-y-2.5">
             <%= button_to "Reset Prototype", select_persona_path(persona: @journey_profile[:key]), method: :post, class: "prototype-reset-button flex h-10 w-full items-center justify-center rounded-full border border-white/12 bg-white/6 px-4 text-xs leading-none font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
-            <%= link_to "Return to Landing Page", root_path, class: "flex h-10 w-full items-center justify-center rounded-full border border-white/10 bg-transparent px-4 text-center text-xs leading-none font-semibold text-slate-200 transition hover:border-white/18 hover:bg-white/6" %>
+            <%= link_to "Return to Landing Page", root_path, class: "flex h-10 w-full items-center justify-center rounded-full border border-white/10 bg-transparent px-4 text-center text-[0.75rem] leading-none font-semibold text-slate-200 transition hover:border-white/18 hover:bg-white/6" %>
           </div>
           <%= render "prototype/journey_lens", journey_profile: @journey_profile, journey_guide: @journey_guide, compact: true %>
         </div>
@@ -53,7 +53,7 @@
           <div class="border-b border-white/8 p-4">
             <div class="space-y-2.5">
               <%= button_to "Reset Prototype", select_persona_path(persona: @journey_profile[:key]), method: :post, class: "prototype-reset-button flex h-10 w-full items-center justify-center rounded-full border border-white/12 bg-white/6 px-4 text-xs leading-none font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
-              <%= link_to "Return to Landing Page", root_path, class: "flex h-10 w-full items-center justify-center rounded-full border border-white/10 bg-transparent px-4 text-center text-xs leading-none font-semibold text-slate-200 transition hover:border-white/18 hover:bg-white/6" %>
+              <%= link_to "Return to Landing Page", root_path, class: "flex h-10 w-full items-center justify-center rounded-full border border-white/10 bg-transparent px-4 text-center text-[0.75rem] leading-none font-semibold text-slate-200 transition hover:border-white/18 hover:bg-white/6" %>
             </div>
           </div>
           <%= render "prototype/journey_lens", journey_profile: @journey_profile, journey_guide: @journey_guide %>
