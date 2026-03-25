@@ -47,7 +47,7 @@
       <label class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Your Vibe</label>
       <%= link_to vibe_path, class: "mt-2 flex items-center justify-between rounded-2xl border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-semibold text-slate-600 transition hover:border-[#ef7e2e]" do %>
         <span>+ Select Vibe Options</span>
-        <span class="text-xs text-slate-400"><%= [current_state[:conversation_style], current_state[:eating_style], current_state[:drinks]].compact.join(" · ") %></span>
+        <span class="text-xs text-slate-400"><%= PrototypeCatalog.vibe_labels(current_state, limit: 3).join(" · ") %></span>
       <% end %>
     </div>
 

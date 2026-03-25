@@ -64,12 +64,24 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     patch profile_path, params: { avatar: "chili", gender: "Woman" }
     follow_redirect!
     assert_includes response.body, "What kind of Nacho Buddy are you?"
+    assert_includes response.body, "Drink whatever you want"
+    assert_includes response.body, "No alcohol"
+    assert_includes response.body, "Let&#39;s party"
+    assert_includes response.body, "Talk however you want"
 
-    patch vibe_path, params: { conversation_style: "Talker", eating_style: "Share Plate", drinks: "Margaritas" }
+    patch vibe_path, params: {
+      conversation_style: "talker",
+      eating_style: "share_plate",
+      drinks: "no_alcohol",
+      energy_level: "low_key",
+      meetup_pace: "quick_bite"
+    }
     follow_redirect!
     assert_includes response.body, "Nacho Feed"
     assert_includes response.body, "Austin, TX"
     assert_includes response.body, "Hotel Cantina"
+    assert_includes response.body, "% Match"
+    assert_not_includes response.body, "Rating"
 
     get chat_path
     follow_redirect!
@@ -111,13 +123,21 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_includes response.body, "What kind of Nacho Buddy are you?"
 
-    patch vibe_path, params: { conversation_style: "Quiet Type", eating_style: "Separate Plates", drinks: "Beer" }
+    patch vibe_path, params: {
+      conversation_style: "quiet",
+      eating_style: "separate_plates",
+      drinks: "drink_whatever",
+      energy_level: "up_for_laughs",
+      meetup_pace: "pace_flexible"
+    }
     follow_redirect!
 
     assert_includes response.body, "Chicago, IL"
     assert_includes response.body, "@spicy_dude"
     assert_includes response.body, "@jalapeno_business"
     assert_includes response.body, "@mildly_spicy"
+    assert_includes response.body, "% Match"
+    assert_not_includes response.body, "Rating"
 
     patch feed_path, params: { location_query: "404" }
     follow_redirect!
@@ -153,5 +173,46 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_includes response.body, "Review submitted"
     assert_includes response.body, "Friendly"
+  end
+
+  test "feed ranking changes when vibe preferences change" do
+    post select_persona_path(persona: "leo")
+    follow_redirect!
+
+    post welcome_path, params: {
+      mode: "signup",
+      email: "leo@nachobuddy.app",
+      password: "nachobuddy",
+      password_confirmation: "nachobuddy"
+    }
+    follow_redirect!
+
+    patch profile_path, params: { avatar: "avocado", gender: "Man" }
+    follow_redirect!
+
+    patch vibe_path, params: {
+      conversation_style: "quiet",
+      eating_style: "separate_plates",
+      drinks: "no_alcohol",
+      energy_level: "low_key",
+      meetup_pace: "quick_bite"
+    }
+    follow_redirect!
+
+    first_low_key_match = css_select("[data-testid='feed-username']").first&.text
+    assert first_low_key_match.present?
+
+    patch vibe_path, params: {
+      conversation_style: "talker",
+      eating_style: "messy_eater",
+      drinks: "lets_party",
+      energy_level: "up_for_laughs",
+      meetup_pace: "hang_a_while"
+    }
+    follow_redirect!
+
+    first_party_match = css_select("[data-testid='feed-username']").first&.text
+    assert first_party_match.present?
+    refute_equal first_low_key_match, first_party_match
   end
 end

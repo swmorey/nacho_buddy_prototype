@@ -4,41 +4,38 @@
   <div class="mb-5">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">Nacho Profile</p>
     <h1 class="mt-2 text-2xl font-semibold text-slate-900">What kind of Nacho Buddy are you?</h1>
+    <p class="mt-2 text-sm leading-6 text-slate-500">Set a fuller vibe so the feed can surface people who want the same kind of meetup.</p>
   </div>
 
-  <%= form_with url: vibe_path, method: :patch, class: "space-y-5" do %>
-    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
-      <p class="text-sm font-semibold text-slate-900">Conversation</p>
-      <div class="mt-3 grid grid-cols-2 gap-3">
-        <% ["Talker", "Quiet Type"].each do |option| %>
-          <label class="cursor-pointer">
-            <input class="peer sr-only" type="radio" name="conversation_style" value="<%= option %>" <%= "checked" if current_state[:conversation_style] == option %>>
-            <span class="block rounded-full border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
-          </label>
-        <% end %>
-      </div>
+  <%= form_with url: vibe_path, method: :patch, class: "space-y-5", data: { controller: "vibe-summary" } do %>
+    <div class="space-y-4">
+      <% @vibe_fields.each do |field| %>
+        <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
+          <div>
+            <p class="text-sm font-semibold text-slate-900"><%= field[:label] %></p>
+            <p class="mt-1 text-xs leading-5 text-slate-500"><%= field[:hint] %></p>
+          </div>
+
+          <div class="mt-3">
+            <label class="sr-only" for="<%= field[:key] %>"><%= field[:label] %></label>
+            <select
+              id="<%= field[:key] %>"
+              name="<%= field[:key] %>"
+              data-action="change->vibe-summary#render"
+              data-vibe-summary-target="select"
+              class="w-full rounded-[1.15rem] border border-slate-200 bg-[#fffdfa] px-4 py-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#ef7e2e]">
+              <%= options_for_select(field[:options].map { |option| [option[:label], option[:value]] }, current_state[field[:key]]) %>
+            </select>
+          </div>
+        </div>
+      <% end %>
     </div>
 
-    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
-      <p class="text-sm font-semibold text-slate-900">Sharing Style</p>
-      <div class="mt-3 grid grid-cols-2 gap-3">
-        <% ["Share Plate", "Separate Plates", "Messy Eater"].each do |option| %>
-          <label class="cursor-pointer">
-            <input class="peer sr-only" type="radio" name="eating_style" value="<%= option %>" <%= "checked" if current_state[:eating_style] == option %>>
-            <span class="block rounded-full border border-slate-200 bg-white px-4 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
-          </label>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="rounded-[1.75rem] bg-white p-4 shadow-sm ring-1 ring-slate-200/80">
-      <p class="text-sm font-semibold text-slate-900">Drinks</p>
-      <div class="mt-3 grid grid-cols-3 gap-3">
-        <% ["Beer", "Margaritas", "Water"].each do |option| %>
-          <label class="cursor-pointer">
-            <input class="peer sr-only" type="radio" name="drinks" value="<%= option %>" <%= "checked" if current_state[:drinks] == option %>>
-            <span class="block rounded-full border border-slate-200 bg-white px-3 py-3 text-center text-sm font-semibold text-slate-600 transition peer-checked:border-[#ef7e2e] peer-checked:bg-[#fff1e2] peer-checked:text-[#d46615]"><%= option %></span>
-          </label>
+    <div class="rounded-[1.75rem] bg-[#fff8f0] p-4 ring-1 ring-[#f6d6bb]">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d46e1f]">Compatibility Preview</p>
+      <div class="mt-3 flex flex-wrap gap-2" data-vibe-summary-target="summary">
+        <% PrototypeCatalog.vibe_labels(current_state, limit: 5).each do |vibe| %>
+          <span class="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm ring-1 ring-[#f3dec9]"><%= vibe %></span>
         <% end %>
       </div>
     </div>

@@ -30,4 +30,63 @@ class PrototypeCatalogTest < ActiveSupport::TestCase
 
     assert_equal "401 Congress Ave, Austin, TX", venue[:address]
   end
+
+  test "vibe fields expose five compatibility selectors with dropdown-friendly options" do
+    fields = PrototypeCatalog.vibe_fields
+    conversation = fields.find { |field| field[:key] == :conversation_style }
+    drinks = fields.find { |field| field[:key] == :drinks }
+
+    assert_equal 5, fields.length
+    assert_equal ["🤫 Quiet", "🗣️ Talker", "💬 Talk however you want"], conversation[:options].map { |option| option[:label] }
+    assert_equal ["🍹 Drink whatever you want", "🥤 No alcohol", "🎉 Let's party"], drinks[:options].map { |option| option[:label] }
+  end
+
+  test "compatibility scoring treats neutral preferences softer than hard opposites" do
+    state = {
+      conversation_style: "talker",
+      eating_style: "share_plate",
+      drinks: "no_alcohol",
+      energy_level: "low_key",
+      meetup_pace: "quick_bite"
+    }
+
+    neutral_buddy = {
+      vibe: ["talker", "share_plate", "drink_whatever", "low_key", "quick_bite"]
+    }
+
+    opposite_buddy = {
+      vibe: ["talker", "share_plate", "lets_party", "low_key", "quick_bite"]
+    }
+
+    neutral_match = PrototypeCatalog.compatibility_for(state, neutral_buddy)
+    opposite_match = PrototypeCatalog.compatibility_for(state, opposite_buddy)
+
+    assert_operator neutral_match[:percent], :>, opposite_match[:percent]
+    assert_operator neutral_match[:percent], :>=, 95
+    assert_operator opposite_match[:percent], :<=, 72
+  end
+
+  test "ranked feed order changes when the user's vibe changes" do
+    low_key_state = {
+      conversation_style: "quiet",
+      eating_style: "separate_plates",
+      drinks: "no_alcohol",
+      energy_level: "low_key",
+      meetup_pace: "quick_bite"
+    }
+
+    party_state = {
+      conversation_style: "talker",
+      eating_style: "messy_eater",
+      drinks: "lets_party",
+      energy_level: "up_for_laughs",
+      meetup_pace: "hang_a_while"
+    }
+
+    low_key_top = PrototypeCatalog.ranked_feed_items_for("Chicago", low_key_state).first
+    party_top = PrototypeCatalog.ranked_feed_items_for("Chicago", party_state).first
+
+    refute_equal low_key_top[:slug], party_top[:slug]
+    assert_operator low_key_top.dig(:compatibility, :percent), :>, party_top.dig(:compatibility, :percent) - 40
+  end
 end

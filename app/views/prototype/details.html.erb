@@ -14,6 +14,7 @@
       <div>
         <p class="text-lg font-semibold text-slate-900"><%= @buddy[:username] %></p>
         <p class="text-sm text-slate-500"><%= @buddy[:location] %>, <%= @buddy[:city] %></p>
+        <p class="mt-1 text-sm font-semibold <%= compatibility_badge_classes(@compatibility) %>"><%= compatibility_badge_text(@compatibility) %></p>
       </div>
     </div>
 
@@ -33,7 +34,7 @@
     </div>
 
     <div class="mt-5 flex flex-wrap gap-2">
-      <% @buddy[:vibe].each do |vibe| %>
+      <% PrototypeCatalog.vibe_labels(@buddy, limit: 5).each do |vibe| %>
         <span class="rounded-full bg-[#fff2e4] px-3 py-1.5 text-xs font-semibold text-[#e77725]"><%= vibe %></span>
       <% end %>
     </div>

@@ -57,8 +57,8 @@
             </div>
 
             <div class="min-w-0 flex-1">
-              <p class="text-lg font-semibold leading-none tracking-[-0.02em] text-slate-900"><%= buddy[:username] %></p>
-              <p class="mt-2 text-sm font-semibold text-[#ef8b3b]">★ <%= buddy[:badge] %></p>
+              <p data-testid="feed-username" class="text-lg font-semibold leading-none tracking-[-0.02em] text-slate-900"><%= buddy[:username] %></p>
+              <p data-testid="feed-compatibility" class="mt-2 text-sm font-semibold <%= compatibility_badge_classes(buddy[:compatibility]) %>"><%= compatibility_badge_text(buddy[:compatibility]) %></p>
 
               <div class="mt-4 rounded-[1.2rem] border border-slate-100 bg-[#f7f7fa] px-4 py-3">
                 <div class="flex items-center gap-2 text-[1rem] font-semibold text-slate-700">
@@ -72,7 +72,7 @@
               </div>
 
               <div class="mt-3 flex flex-wrap gap-2">
-                <% buddy[:vibe].first(2).each do |vibe| %>
+                <% PrototypeCatalog.vibe_labels(buddy, limit: 2).each do |vibe| %>
                   <span class="rounded-full bg-[#fff4e8] px-2.5 py-1 text-[11px] font-semibold text-[#e77725]"><%= vibe %></span>
                 <% end %>
               </div>

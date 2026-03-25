@@ -69,12 +69,15 @@ class PrototypeController < ApplicationController
   end
 
   def vibe
+    @vibe_fields = PrototypeCatalog.vibe_fields
   end
 
   def update_vibe
     current_state[:conversation_style] = params[:conversation_style].presence || current_state[:conversation_style]
     current_state[:eating_style] = params[:eating_style].presence || current_state[:eating_style]
     current_state[:drinks] = params[:drinks].presence || current_state[:drinks]
+    current_state[:energy_level] = params[:energy_level].presence || current_state[:energy_level]
+    current_state[:meetup_pace] = params[:meetup_pace].presence || current_state[:meetup_pace]
     persist_state!
 
     redirect_to feed_path
@@ -83,7 +86,7 @@ class PrototypeController < ApplicationController
   def feed
     @active_tab = :feed
     @region = PrototypeCatalog.region_for_query(current_state[:location_query] || current_state[:selected_city])
-    @feed_items = PrototypeCatalog.feed_items_for(current_state[:location_query] || current_state[:selected_city])
+    @feed_items = PrototypeCatalog.ranked_feed_items_for(current_state[:location_query] || current_state[:selected_city], current_state)
     @location_suggestions = PrototypeCatalog.region_suggestions
     @quick_locations = PrototypeCatalog.quick_location_tokens_for(current_state[:location_query] || current_state[:selected_city])
   end
@@ -140,6 +143,7 @@ class PrototypeController < ApplicationController
 
   def details
     @buddy = PrototypeCatalog.buddy(params[:slug])
+    @compatibility = PrototypeCatalog.compatibility_for(current_state, @buddy) if @buddy
     redirect_to feed_path, alert: "Buddy not found." unless @buddy
   end
 

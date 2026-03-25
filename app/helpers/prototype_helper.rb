@@ -43,4 +43,20 @@ module PrototypeHelper
       ""
     end
   end
+
+  def compatibility_badge_text(compatibility)
+    "#{compatibility[:percent]}% Match"
+  end
+
+  def compatibility_badge_classes(compatibility)
+    percent = compatibility[:percent].to_i
+
+    if percent >= 85
+      "text-[#26a269]"
+    elsif percent >= 68
+      "text-[#ef8b3b]"
+    else
+      "text-slate-500"
+    end
+  end
 end

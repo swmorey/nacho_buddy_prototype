@@ -50,6 +50,99 @@ class PrototypeCatalog
     "@cantina_cutup"
   ].freeze
 
+  VIBE_FIELDS = [
+    {
+      key: :conversation_style,
+      label: "Conversation",
+      hint: "How chatty should the table feel?",
+      options: [
+        { value: "quiet", label: "🤫 Quiet" },
+        { value: "talker", label: "🗣️ Talker" },
+        { value: "conversation_flexible", label: "💬 Talk however you want" }
+      ]
+    },
+    {
+      key: :eating_style,
+      label: "Plate Strategy",
+      hint: "Set expectations before the chips arrive.",
+      options: [
+        { value: "share_plate", label: "🤝 Share Plate" },
+        { value: "separate_plates", label: "🍽️ Separate Plates" },
+        { value: "messy_eater", label: "🫠 Messy Eater" },
+        { value: "plate_flexible", label: "🍴 Plate however you want" }
+      ]
+    },
+    {
+      key: :drinks,
+      label: "Drinks",
+      hint: "Keep it sober, casual, or clearly rowdy.",
+      options: [
+        { value: "drink_whatever", label: "🍹 Drink whatever you want" },
+        { value: "no_alcohol", label: "🥤 No alcohol" },
+        { value: "lets_party", label: "🎉 Let's party" }
+      ]
+    },
+    {
+      key: :energy_level,
+      label: "Energy",
+      hint: "Match the tempo of the meetup.",
+      options: [
+        { value: "low_key", label: "🛋️ Low-key" },
+        { value: "up_for_laughs", label: "😂 Up for laughs" },
+        { value: "energy_flexible", label: "⚡ Any energy is fine" }
+      ]
+    },
+    {
+      key: :meetup_pace,
+      label: "Pace",
+      hint: "Decide whether this is a quick bite or a linger.",
+      options: [
+        { value: "quick_bite", label: "⏱️ Quick bite" },
+        { value: "hang_a_while", label: "🌮 Hang a while" },
+        { value: "pace_flexible", label: "🕒 Any pace is fine" }
+      ]
+    }
+  ].freeze
+
+  VIBE_WEIGHTS = {
+    conversation_style: 0.18,
+    eating_style: 0.24,
+    drinks: 0.28,
+    energy_level: 0.14,
+    meetup_pace: 0.16
+  }.freeze
+
+  VIBE_COMPATIBILITY = {
+    conversation_style: {
+      ["conversation_flexible", "quiet"] => 0.82,
+      ["conversation_flexible", "talker"] => 0.82,
+      ["quiet", "talker"] => 0.35
+    },
+    eating_style: {
+      ["messy_eater", "plate_flexible"] => 0.72,
+      ["messy_eater", "separate_plates"] => 0.28,
+      ["messy_eater", "share_plate"] => 0.08,
+      ["plate_flexible", "separate_plates"] => 0.8,
+      ["plate_flexible", "share_plate"] => 0.82,
+      ["separate_plates", "share_plate"] => 0.44
+    },
+    drinks: {
+      ["drink_whatever", "lets_party"] => 0.78,
+      ["drink_whatever", "no_alcohol"] => 0.84,
+      ["lets_party", "no_alcohol"] => 0.0
+    },
+    energy_level: {
+      ["energy_flexible", "low_key"] => 0.82,
+      ["energy_flexible", "up_for_laughs"] => 0.82,
+      ["low_key", "up_for_laughs"] => 0.42
+    },
+    meetup_pace: {
+      ["hang_a_while", "pace_flexible"] => 0.84,
+      ["pace_flexible", "quick_bite"] => 0.84,
+      ["hang_a_while", "quick_bite"] => 0.45
+    }
+  }.freeze
+
   PERSONAS = {
     "guest" => {
       key: "guest",
@@ -63,9 +156,11 @@ class PrototypeCatalog
         email: "guest@nachobuddy.app",
         avatar: "avocado",
         gender: "Woman",
-        conversation_style: "Quiet Type",
-        eating_style: "Share Plate",
-        drinks: "Water",
+        conversation_style: "conversation_flexible",
+        eating_style: "share_plate",
+        drinks: "no_alcohol",
+        energy_level: "energy_flexible",
+        meetup_pace: "pace_flexible",
         selected_city: "Detroit",
         schedule_place: "Hotel Cantina",
         schedule_time: "Today, 7:00 PM",
@@ -105,9 +200,11 @@ class PrototypeCatalog
         email: "carrie@nachobuddy.app",
         avatar: "chili",
         gender: "Woman",
-        conversation_style: "Talker",
-        eating_style: "Share Plate",
-        drinks: "Margaritas",
+        conversation_style: "talker",
+        eating_style: "share_plate",
+        drinks: "no_alcohol",
+        energy_level: "low_key",
+        meetup_pace: "quick_bite",
         selected_city: "Austin",
         schedule_place: "Hotel Cantina",
         schedule_time: "Today, 7:00 PM",
@@ -146,9 +243,11 @@ class PrototypeCatalog
         email: "leo@nachobuddy.app",
         avatar: "avocado",
         gender: "Man",
-        conversation_style: "Quiet Type",
-        eating_style: "Separate Plates",
-        drinks: "Beer",
+        conversation_style: "quiet",
+        eating_style: "separate_plates",
+        drinks: "drink_whatever",
+        energy_level: "up_for_laughs",
+        meetup_pace: "pace_flexible",
         selected_city: "Chicago",
         schedule_place: "Macho Nacho Cantina",
         schedule_time: "Today, 8:30 PM",
@@ -268,12 +367,12 @@ class PrototypeCatalog
   }.freeze
 
   GENERATED_VIBES = [
-    ["Talker", "Share Plate", "Beer"],
-    ["Quiet Type", "Separate Plates", "Water"],
-    ["Talker", "Messy Eater", "Margaritas"],
-    ["Quiet Type", "Share Plate", "Beer"],
-    ["Talker", "Separate Plates", "Water"],
-    ["Quiet Type", "Messy Eater", "Margaritas"]
+    ["quiet", "share_plate", "no_alcohol", "low_key", "quick_bite"],
+    ["conversation_flexible", "separate_plates", "drink_whatever", "energy_flexible", "pace_flexible"],
+    ["talker", "messy_eater", "lets_party", "up_for_laughs", "hang_a_while"],
+    ["talker", "share_plate", "drink_whatever", "up_for_laughs", "hang_a_while"],
+    ["quiet", "separate_plates", "no_alcohol", "low_key", "quick_bite"],
+    ["conversation_flexible", "plate_flexible", "drink_whatever", "low_key", "pace_flexible"]
   ].freeze
 
   GENERATED_NOTES = [
@@ -319,7 +418,7 @@ class PrototypeCatalog
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
       note: "Laid-back pub nachos before the evening rush.",
-      vibe: ["Quiet Type", "Share Plate", "Beer"],
+      vibe: ["quiet", "share_plate", "drink_whatever", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "Already grabbed a booth by the window."
     },
@@ -334,7 +433,7 @@ class PrototypeCatalog
       time: "Today, 6:30 PM",
       badge: "4.8 Rating",
       note: "Happy hour nachos before trivia. Easy split if the bar is packed.",
-      vibe: ["Quiet Type", "Share Plate", "Beer"],
+      vibe: ["conversation_flexible", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
       review_tags: ["Friendly", "Sharing"],
       message: "Hey! Grab the high-top by the front window."
     },
@@ -349,7 +448,7 @@ class PrototypeCatalog
       time: "Today, 8:30 PM",
       badge: "98% Match",
       note: "Traveling solo, wants cheap nachos, and does not mind a little chaos.",
-      vibe: ["Talker", "Messy Eater", "Beer"],
+      vibe: ["talker", "messy_eater", "lets_party", "up_for_laughs", "hang_a_while"],
       review_tags: ["Topping Hog", "Late"],
       message: "Hey! I'm waiting at the bar. Look for the red shirt!"
     },
@@ -364,7 +463,7 @@ class PrototypeCatalog
       time: "Today, 8:15 PM",
       badge: "4.7 Rating",
       note: "Prefers bar nachos and light conversation after work.",
-      vibe: ["Talker", "Separate Plates", "Margaritas"],
+      vibe: ["talker", "separate_plates", "drink_whatever", "up_for_laughs", "quick_bite"],
       review_tags: ["Friendly"],
       message: "I’m at the corner table near the neon sign."
     },
@@ -379,7 +478,7 @@ class PrototypeCatalog
       time: "Tomorrow, 6:45 PM",
       badge: "92% Match",
       note: "A scenic plate-share meetup with plenty of easy exits.",
-      vibe: ["Quiet Type", "Share Plate", "Water"],
+      vibe: ["quiet", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
       review_tags: ["Sharing"],
       message: "Meet me upstairs near the heaters."
     },
@@ -394,7 +493,7 @@ class PrototypeCatalog
       time: "Tonight, 6:40 PM",
       badge: "4.8 Rating",
       note: "Low-key chips and salsa meetup before catching the train home.",
-      vibe: ["Quiet Type", "Separate Plates", "Water"],
+      vibe: ["quiet", "separate_plates", "no_alcohol", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "I grabbed the back booth near the plants."
     },
@@ -409,7 +508,7 @@ class PrototypeCatalog
       time: "Tomorrow, 7:20 PM",
       badge: "95% Match",
       note: "Passing through downtown and happy with a quick order and one drink.",
-      vibe: ["Talker", "Share Plate", "Beer"],
+      vibe: ["talker", "share_plate", "drink_whatever", "up_for_laughs", "hang_a_while"],
       review_tags: ["Friendly"],
       message: "I’m near the patio heaters by the host stand."
     },
@@ -424,7 +523,7 @@ class PrototypeCatalog
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
       note: "Prefers public hotel bars and friendly, talkative meetups while traveling for work.",
-      vibe: ["Talker", "Share Plate", "Margaritas"],
+      vibe: ["talker", "share_plate", "no_alcohol", "low_key", "quick_bite"],
       review_tags: ["Friendly", "Sharing"],
       message: "I’m at the lobby lounge in the yellow jacket. Public spot, easy to find."
     },
@@ -439,7 +538,7 @@ class PrototypeCatalog
       time: "Tomorrow, 7:30 PM",
       badge: "4.6 Rating",
       note: "Works late, wants a fast meetup and a full plate of loaded chips.",
-      vibe: ["Talker", "Messy Eater", "Beer"],
+      vibe: ["talker", "messy_eater", "drink_whatever", "up_for_laughs", "quick_bite"],
       review_tags: ["Late"],
       message: "I’m just getting seated now."
     },
@@ -454,7 +553,7 @@ class PrototypeCatalog
       time: "Tomorrow, 7:15 PM",
       badge: "4.5 Rating",
       note: "Cheap pub nachos and sports on in the background.",
-      vibe: ["Talker", "Separate Plates", "Beer"],
+      vibe: ["conversation_flexible", "separate_plates", "drink_whatever", "low_key", "hang_a_while"],
       review_tags: ["Friendly"],
       message: "I’m posted up by the TV wall."
     }
@@ -467,6 +566,19 @@ class PrototypeCatalog
 
     def review_tags
       REVIEW_TAGS
+    end
+
+    def vibe_fields
+      VIBE_FIELDS
+    end
+
+    def vibe_options_for(key)
+      VIBE_FIELDS.find { |field| field[:key] == key.to_sym }&.fetch(:options)
+    end
+
+    def vibe_label(key, value)
+      option = vibe_options_for(key)&.find { |item| item[:value] == value }
+      option ? option[:label] : value.to_s.humanize
     end
 
     def personas
@@ -496,6 +608,8 @@ class PrototypeCatalog
         conversation_style: template[:defaults][:conversation_style],
         eating_style: template[:defaults][:eating_style],
         drinks: template[:defaults][:drinks],
+        energy_level: template[:defaults][:energy_level],
+        meetup_pace: template[:defaults][:meetup_pace],
         selected_city: template[:defaults][:selected_city],
         location_query: region_label(template[:defaults][:selected_city]),
         schedule_place: template[:defaults][:schedule_place],
@@ -534,6 +648,12 @@ class PrototypeCatalog
 
       items.select { |item| item[:city] == region[:key] }
         .sort_by { |item| [BUDDIES.key?(item[:slug]) ? 0 : 1, item[:location], item[:username]] }
+    end
+
+    def ranked_feed_items_for(query, state)
+      feed_items_for(query)
+        .map { |buddy| buddy.merge(compatibility: compatibility_for(state, buddy)) }
+        .sort_by { |buddy| [-buddy.dig(:compatibility, :percent), buddy[:location], buddy[:username]] }
     end
 
     def buddy(slug)
@@ -603,6 +723,52 @@ class PrototypeCatalog
       SCHEDULE_SLOTS
     end
 
+    def vibe_summary(state, limit: 4)
+      VIBE_FIELDS.filter_map do |field|
+        value = state[field[:key]]
+        value if value.present?
+      end.first(limit)
+    end
+
+    def vibe_labels(state_or_buddy, limit: 4)
+      profile = vibe_profile(state_or_buddy)
+
+      VIBE_FIELDS.filter_map do |field|
+        value = profile[field[:key]]
+        vibe_label(field[:key], value) if value.present?
+      end.first(limit)
+    end
+
+    def vibe_profile(state_or_buddy)
+      values = state_or_buddy.to_h.deep_symbolize_keys
+      return values[:vibe_profile] if values[:vibe_profile].present?
+
+      if values[:vibe].present?
+        VIBE_FIELDS.each_with_index.each_with_object({}) do |(field, index), profile|
+          profile[field[:key]] = values[:vibe][index]
+        end
+      else
+        VIBE_FIELDS.each_with_object({}) do |field, profile|
+          profile[field[:key]] = values[field[:key]]
+        end
+      end
+    end
+
+    def compatibility_for(state, buddy)
+      seeker = vibe_profile(state)
+      candidate = vibe_profile(buddy)
+      breakdown = VIBE_FIELDS.map do |field|
+        score = compatibility_score(field[:key], seeker[field[:key]], candidate[field[:key]])
+        { key: field[:key], score: score, seeker: seeker[field[:key]], candidate: candidate[field[:key]] }
+      end
+
+      total_weight = VIBE_WEIGHTS.values.sum
+      weighted_score = breakdown.sum { |item| item[:score] * VIBE_WEIGHTS.fetch(item[:key]) } / total_weight
+      percent = (weighted_score * 100).round
+
+      { percent: percent, score: weighted_score, breakdown: breakdown }
+    end
+
     def match_candidate_for(region_key, female_only: false, location: nil)
       candidates = feed_items_for(region_key)
       candidates = candidates.select { |item| item[:gender] == "Woman" } if female_only
@@ -663,12 +829,26 @@ class PrototypeCatalog
               badge: seed.even? ? "#{90 + (seed % 9)}% Match" : "4.#{5 + (seed % 5)} Rating",
               note: GENERATED_NOTES[seed % GENERATED_NOTES.length],
               vibe: vibe,
-              review_tags: vibe.include?("Share Plate") ? ["Friendly", "Sharing"] : ["Friendly"],
+              review_tags: generated_review_tags_for(vibe),
               message: GENERATED_MESSAGES[seed % GENERATED_MESSAGES.length]
             }
           end
         end
       end
+    end
+
+    def generated_review_tags_for(vibe)
+      return ["Topping Hog"] if vibe.include?("messy_eater")
+      return ["Friendly", "Sharing"] if vibe.any? { |value| ["share_plate", "plate_flexible"].include?(value) }
+
+      ["Friendly"]
+    end
+
+    def compatibility_score(key, seeker_value, candidate_value)
+      return 0.65 if seeker_value.blank? || candidate_value.blank?
+      return 1.0 if seeker_value == candidate_value
+
+      VIBE_COMPATIBILITY.fetch(key, {}).fetch([seeker_value, candidate_value].sort, 0.55)
     end
 
     def generated_handle(seed)
