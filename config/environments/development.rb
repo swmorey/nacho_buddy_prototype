@@ -3,6 +3,12 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # If production-style precompiled assets exist locally, Propshaft can serve
+  # stale CSS/JS in development. Remove the manifest on boot so local `bin/dev`
+  # always reflects current source files without manual cleanup.
+  stale_manifest = Rails.root.join("public/assets/.manifest.json")
+  stale_manifest.delete if stale_manifest.exist?
+
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
 
