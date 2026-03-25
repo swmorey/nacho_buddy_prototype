@@ -89,4 +89,34 @@ class PrototypeCatalogTest < ActiveSupport::TestCase
     refute_equal low_key_top[:slug], party_top[:slug]
     assert_operator low_key_top.dig(:compatibility, :percent), :>, party_top.dig(:compatibility, :percent) - 40
   end
+
+  test "journey guide tracks carrie's hosting step" do
+    state = PrototypeCatalog.default_state_for("carrie")
+    guide = PrototypeCatalog.journey_guide_for("carrie", state, "plan")
+    matched_state = state.merge(meetup_established: true, meetup_mode: "hosted")
+    matched_guide = PrototypeCatalog.journey_guide_for("carrie", matched_state, "feed")
+    messaged_guide = PrototypeCatalog.journey_guide_for("carrie", matched_state.merge(host_sent_intro: true), "chat")
+    review_guide = PrototypeCatalog.journey_guide_for("carrie", matched_state, "review")
+
+    assert_equal 8, guide[:steps].length
+    assert_equal "Set the meetup", guide[:steps][guide[:current_index]][:title]
+    assert_includes guide[:steps][guide[:current_index]][:body], "Hotel Cantina"
+    assert_includes guide[:steps][guide[:current_index]][:body], "Buddy Filters"
+    assert_equal "Watch for a match", matched_guide[:steps][matched_guide[:current_index]][:title]
+    assert_equal "Finish and review", messaged_guide[:steps][messaged_guide[:current_index]][:title]
+    assert_equal "Finish and review", review_guide[:steps][review_guide[:current_index]][:title]
+  end
+
+  test "journey guide tracks leo's join-and-review path" do
+    state = PrototypeCatalog.default_state_for("leo")
+    join_guide = PrototypeCatalog.journey_guide_for("leo", state, "details")
+    chatted_guide = PrototypeCatalog.journey_guide_for("leo", state.merge(first_chat_sent: true), "chat")
+    review_guide = PrototypeCatalog.journey_guide_for("leo", state, "review")
+
+    assert_equal "Inspect the buddy", join_guide[:steps][join_guide[:current_index]][:title]
+    assert_includes join_guide[:steps][join_guide[:current_index]][:body], "@spicy_dude"
+    assert_equal "Leave a review", chatted_guide[:steps][chatted_guide[:current_index]][:title]
+    assert_equal "Leave a review", review_guide[:steps][review_guide[:current_index]][:title]
+    assert_includes review_guide[:steps][review_guide[:current_index]][:body], "Topping Hog"
+  end
 end

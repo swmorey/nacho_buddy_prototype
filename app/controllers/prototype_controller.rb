@@ -89,6 +89,12 @@ class PrototypeController < ApplicationController
     @feed_items = PrototypeCatalog.ranked_feed_items_for(current_state[:location_query] || current_state[:selected_city], current_state)
     @location_suggestions = PrototypeCatalog.region_suggestions
     @quick_locations = PrototypeCatalog.quick_location_tokens_for(current_state[:location_query] || current_state[:selected_city])
+    @match_notification = current_state[:pending_match_notification]
+
+    if @match_notification.present?
+      current_state[:pending_match_notification] = nil
+      persist_state!
+    end
   end
 
   def update_feed
@@ -108,6 +114,7 @@ class PrototypeController < ApplicationController
     @plan_locations = PrototypeCatalog.venue_options_for(current_state[:selected_city])
     @schedule_days = PrototypeCatalog.schedule_days
     @schedule_slots = PrototypeCatalog.schedule_slots
+    @gender_options = PrototypeCatalog.gender_options
   end
 
   def save_plan
@@ -116,10 +123,10 @@ class PrototypeController < ApplicationController
     current_state[:schedule_slot] = params[:schedule_slot].presence || current_state[:schedule_slot]
     current_state[:schedule_time] = [current_state[:schedule_day], current_state[:schedule_slot]].join(", ")
     current_state[:schedule_note] = params[:schedule_note].presence || current_state[:schedule_note]
-    current_state[:female_only] = params[:female_only] == "1"
+    current_state[:included_genders] = Array(params[:included_genders]).reject(&:blank?).presence || PrototypeCatalog.gender_options
     candidate = PrototypeCatalog.match_candidate_for(
       current_state[:selected_city],
-      female_only: current_state[:female_only],
+      included_genders: current_state[:included_genders],
       location: current_state[:schedule_place]
     )
     current_state[:selected_buddy_slug] = candidate[:slug] if candidate
@@ -131,6 +138,11 @@ class PrototypeController < ApplicationController
       location: current_state[:schedule_place],
       time: current_state[:schedule_time]
     ) if candidate
+    current_state[:pending_match_notification] = {
+      buddy_username: candidate[:username],
+      location: current_state[:schedule_place],
+      time: current_state[:schedule_time]
+    } if candidate
     persist_state!
 
     unless current_state[:meetup_established]
@@ -138,7 +150,7 @@ class PrototypeController < ApplicationController
       return redirect_to plan_path
     end
 
-    redirect_to match_path
+    redirect_to feed_path
   end
 
   def details
@@ -192,6 +204,7 @@ class PrototypeController < ApplicationController
     @meet_address = PrototypeCatalog.venue_details(current_state[:selected_city], @meet_location)&.dig(:address) || @buddy[:address]
     seed_chat_messages!
     @chat_messages = normalized_chat_messages
+    @review_prompt_ready = review_prompt_ready?
   end
 
   def send_chat
@@ -199,6 +212,7 @@ class PrototypeController < ApplicationController
     seed_chat_messages!
 
     if message_text.present?
+      first_user_message = normalized_chat_messages.none? { |message| message[:sender] == "user" }
       current_state[:chat_messages] = normalized_chat_messages + [
         { "sender" => "user", "text" => message_text },
         {
@@ -210,6 +224,10 @@ class PrototypeController < ApplicationController
           )
         }
       ]
+      if first_user_message
+        current_state[:first_chat_sent] = true
+        current_state[:host_sent_intro] = true if current_state[:meetup_mode] == "hosted"
+      end
       persist_state!
     else
       flash[:toast] = "Type a message first."
@@ -234,9 +252,8 @@ class PrototypeController < ApplicationController
   def submit_review
     current_state[:review_tags] = Array(params[:review_tags]).reject(&:blank?)
     current_state[:review_score] = params[:review_score].presence || current_state[:review_score]
+    current_state[:journey_complete] = true
     persist_state!
-
-    flash[:toast] = "Review submitted. Thanks for keeping NachoBuddy honest."
     redirect_to review_path
   end
 
@@ -267,6 +284,8 @@ class PrototypeController < ApplicationController
     @landing_page = action_name == "landing"
     @show_device_frame = action_name != "landing"
     @journey_profile = PrototypeCatalog.persona(current_state[:persona])
+    @journey_guide = PrototypeCatalog.journey_guide_for(current_state[:persona], current_state, action_name) if @show_device_frame
+    @journey_complete = current_state[:journey_complete] if @show_device_frame
   end
 
   def ensure_meetup_established!
@@ -290,5 +309,9 @@ class PrototypeController < ApplicationController
       time: current_state[:schedule_time]
     )
     persist_state!
+  end
+
+  def review_prompt_ready?
+    current_state[:first_chat_sent] || current_state[:host_sent_intro]
   end
 end

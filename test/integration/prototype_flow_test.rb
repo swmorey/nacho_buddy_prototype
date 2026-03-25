@@ -41,7 +41,7 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Reroll"
   end
 
-  test "carrie can host with female only filter" do
+  test "carrie can host with included gender filters" do
     post select_persona_path(persona: "carrie")
     follow_redirect!
 
@@ -89,14 +89,38 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
 
     get plan_path
     assert_includes response.body, "+ Set Buddy Filters"
+    assert_includes response.body, "Woman"
+    assert_includes response.body, "Man"
+    assert_includes response.body, "Non-binary"
+    assert_includes response.body, "Prefer not to say"
 
-    patch plan_path, params: { schedule_place: "Hotel Cantina", schedule_day: "Today", schedule_slot: "7:15 PM", schedule_note: "Public lobby meetup.", female_only: "1" }
+    patch plan_path, params: {
+      schedule_place: "Hotel Cantina",
+      schedule_day: "Today",
+      schedule_slot: "7:15 PM",
+      schedule_note: "Public lobby meetup.",
+      included_genders: ["Woman"]
+    }
     follow_redirect!
 
     assert_response :success
+    assert_includes response.body, "Nacho Feed"
+    assert_includes response.body, "You’ve got a match."
     assert_includes response.body, "@queso_queen"
     assert_includes response.body, "Hotel Cantina"
     assert_includes response.body, "Today, 7:15 PM"
+    assert_includes response.body, "Open meetup and message buddy"
+
+    get match_path
+    assert_includes response.body, "Next step: message your buddy"
+
+    get chat_path
+    assert_not_includes response.body, "Mark Meetup Finished"
+
+    post reply_chat_path, params: { message_text: "I just got to the lobby bar." }
+    follow_redirect!
+    assert_includes response.body, "I just got to the lobby bar."
+    assert_includes response.body, "Mark Meetup Finished"
   end
 
   test "leo can join spicy dude and leave a review" do
@@ -171,8 +195,9 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
 
     patch review_path, params: { review_score: "4", review_tags: ["Friendly", "Sharing"] }
     follow_redirect!
-    assert_includes response.body, "Review submitted"
-    assert_includes response.body, "Friendly"
+    assert_includes response.body, "Journey Complete"
+    assert_includes response.body, "Return to Landing Page"
+    assert_includes response.body, "Start Leo Journey"
   end
 
   test "feed ranking changes when vibe preferences change" do

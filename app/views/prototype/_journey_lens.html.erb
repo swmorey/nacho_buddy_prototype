@@ -1,4 +1,5 @@
 <% compact = local_assigns.fetch(:compact, false) %>
+<% journey_guide = local_assigns.fetch(:journey_guide) %>
 
 <% if compact %>
   <details class="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#171b20]/94 shadow-[0_20px_50px_rgba(0,0,0,0.22)]">
@@ -14,7 +15,7 @@
     </summary>
 
     <div class="max-h-[min(60vh,30rem)] overflow-y-auto border-t border-white/8">
-      <%= render "prototype/journey_lens", journey_profile: journey_profile, compact: false %>
+      <%= render "prototype/journey_lens", journey_profile: journey_profile, journey_guide: journey_guide, compact: false %>
     </div>
   </details>
 <% else %>
@@ -31,5 +32,54 @@
     <h2 class="mt-3 text-3xl font-semibold leading-tight text-white"><%= journey_profile[:title] %></h2>
     <p class="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#9be0b6]"><%= journey_profile[:label] %></p>
     <p class="mt-4 text-sm leading-6 text-slate-300"><%= journey_profile[:summary] %></p>
+
+    <% current_step = journey_guide[:steps][journey_guide[:current_index]] %>
+    <div class="mt-6 rounded-[1.5rem] border border-[#ff9c4a]/20 bg-[#241d18] p-4">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff9c4a]">Current Step</p>
+      <div class="mt-3 flex items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-semibold text-white">Step <%= current_step[:index] %> of <%= journey_guide[:total_steps] %></p>
+          <p class="mt-1 text-base font-semibold text-white"><%= current_step[:title] %></p>
+        </div>
+        <span class="rounded-full bg-[#ff9c4a]/12 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffb26b]">Do This Now</span>
+      </div>
+      <p class="mt-3 text-sm leading-6 text-slate-200"><%= current_step[:body] %></p>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-400">Journey Checklist</p>
+
+      <% journey_guide[:steps].each do |step| %>
+        <% status_classes = case step[:status]
+          when :complete
+            "border-[#2aa363]/25 bg-[#16241c]"
+          when :current
+            "border-[#ff9c4a]/25 bg-[#1f1a16]"
+          else
+            "border-white/8 bg-white/4"
+          end %>
+        <% status_text = case step[:status]
+          when :complete then "Done"
+          when :current then "Current"
+          else "Next"
+          end %>
+        <% status_badge = case step[:status]
+          when :complete then "text-[#9be0b6] bg-[#2aa363]/12"
+          when :current then "text-[#ffb26b] bg-[#ff9c4a]/12"
+          else "text-slate-300 bg-white/8"
+          end %>
+
+        <div class="rounded-[1.4rem] border p-4 <%= status_classes %>">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Step <%= step[:index] %></p>
+              <p class="mt-2 text-sm font-semibold text-white"><%= step[:title] %></p>
+            </div>
+            <span class="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] <%= status_badge %>"><%= status_text %></span>
+          </div>
+          <p class="mt-3 text-sm leading-6 text-slate-300"><%= step[:body] %></p>
+        </div>
+      <% end %>
+    </div>
   </div>
 <% end %>

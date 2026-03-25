@@ -1,0 +1,12 @@
+<div class="absolute inset-0 z-40 flex items-center justify-center bg-[#111417]/72 px-5 backdrop-blur-sm">
+  <div class="w-full max-w-[20rem] rounded-[2rem] border border-white/12 bg-[#171b20]/96 p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.4)]">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#ff9c4a]">Journey Complete</p>
+    <h2 class="mt-3 text-2xl font-semibold leading-tight text-white">You reached the end of <%= journey_profile[:title] %>'s prototype path.</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-300">Choose a next step: restart this journey from the beginning or return to the landing page to pick another story.</p>
+
+    <div class="mt-6 space-y-3">
+      <%= button_to journey_profile[:cta] || "Restart Journey", select_persona_path(persona: journey_profile[:key]), method: :post, class: "w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+      <%= button_to "Return to Landing Page", reset_prototype_path, method: :post, class: "w-full rounded-full border border-white/12 bg-white/6 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
+    </div>
+  </div>
+</div>

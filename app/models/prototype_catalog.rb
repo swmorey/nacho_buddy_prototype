@@ -1,4 +1,6 @@
 class PrototypeCatalog
+  GENDER_OPTIONS = ["Woman", "Man", "Non-binary", "Prefer not to say"].freeze
+
   AVATARS = [
     { key: "avocado", emoji: "🥑", label: "Avocado" },
     { key: "chili", emoji: "🌶️", label: "Chili" },
@@ -568,6 +570,10 @@ class PrototypeCatalog
       REVIEW_TAGS
     end
 
+    def gender_options
+      GENDER_OPTIONS
+    end
+
     def vibe_fields
       VIBE_FIELDS
     end
@@ -617,13 +623,16 @@ class PrototypeCatalog
         schedule_slot: schedule_slot,
         schedule_time: template[:defaults][:schedule_time],
         schedule_note: template[:defaults][:schedule_note],
-        female_only: false,
+        included_genders: GENDER_OPTIONS,
         meetup_established: false,
         meetup_mode: nil,
         selected_buddy_slug: nil,
         chat_messages: [],
         review_score: template[:defaults][:review_score],
-        review_tags: template[:defaults][:review_tags]
+        review_tags: template[:defaults][:review_tags],
+        first_chat_sent: false,
+        host_sent_intro: false,
+        journey_complete: false
       }
     end
 
@@ -654,6 +663,36 @@ class PrototypeCatalog
       feed_items_for(query)
         .map { |buddy| buddy.merge(compatibility: compatibility_for(state, buddy)) }
         .sort_by { |buddy| [-buddy.dig(:compatibility, :percent), buddy[:location], buddy[:username]] }
+    end
+
+    def journey_guide_for(persona_key, state, action_name)
+      steps = case persona_key.to_s
+      when "carrie"
+        carrie_journey_steps
+      when "leo"
+        leo_journey_steps
+      else
+        generic_journey_steps
+      end
+
+      current_key = current_journey_step_key(persona_key, state, action_name)
+      current_index = steps.index { |step| step[:key] == current_key } || 0
+
+      {
+        current_index: current_index,
+        total_steps: steps.length,
+        steps: steps.each_with_index.map do |step, index|
+          status = if index < current_index
+            :complete
+          elsif index == current_index
+            :current
+          else
+            :upcoming
+          end
+
+          step.merge(index: index + 1, status: status)
+        end
+      }
     end
 
     def buddy(slug)
@@ -769,9 +808,10 @@ class PrototypeCatalog
       { percent: percent, score: weighted_score, breakdown: breakdown }
     end
 
-    def match_candidate_for(region_key, female_only: false, location: nil)
+    def match_candidate_for(region_key, included_genders: nil, location: nil)
       candidates = feed_items_for(region_key)
-      candidates = candidates.select { |item| item[:gender] == "Woman" } if female_only
+      allowed_genders = Array(included_genders).presence || GENDER_OPTIONS
+      candidates = candidates.select { |item| allowed_genders.include?(item[:gender]) }
       candidates = candidates.sort_by { |item| item[:location] == location ? 0 : 1 } if location.present?
       candidates.first
     end
@@ -855,6 +895,163 @@ class PrototypeCatalog
       prefix = HANDLE_PREFIXES[seed % HANDLE_PREFIXES.length]
       suffix = HANDLE_SUFFIXES[(seed / HANDLE_PREFIXES.length) % HANDLE_SUFFIXES.length]
       "@#{prefix}_#{suffix}"
+    end
+
+    def current_journey_step_key(persona_key, state, action_name)
+      case persona_key.to_s
+      when "carrie"
+        case action_name.to_s
+        when "welcome"
+          :enter
+        when "profile"
+          :profile
+        when "vibe"
+          :vibe
+        when "feed"
+          current_state_key_for_carrie_feed(state)
+        when "plan"
+          :set_filters
+        when "match", "chat", "send_chat"
+          first_chat_sent?(state) ? :review_meetup : :coordinate
+        when "review", "submit_review", "complete_meal"
+          :review_meetup
+        else
+          :enter
+        end
+      when "leo"
+        case action_name.to_s
+        when "welcome"
+          :enter
+        when "profile"
+          :profile
+        when "vibe"
+          :vibe
+        when "feed"
+          :discover
+        when "details"
+          :inspect_buddy
+        when "match", "chat", "send_chat", "complete_meal"
+          first_chat_sent?(state) ? :leave_review : :join_and_chat
+        when "review", "submit_review"
+          :leave_review
+        else
+          :enter
+        end
+      else
+        case action_name.to_s
+        when "welcome" then :enter
+        when "profile" then :profile
+        when "vibe" then :vibe
+        when "feed" then :feed
+        else :feed
+        end
+      end
+    end
+
+    def carrie_journey_steps
+      [
+        {
+          key: :enter,
+          title: "Enter Carrie's story",
+          body: "Use sign up, social login, or log in to start the host journey."
+        },
+        {
+          key: :profile,
+          title: "Build the profile",
+          body: "Choose the chili avatar, keep the food-based identity, and finish the basic profile setup."
+        },
+        {
+          key: :vibe,
+          title: "Set the vibe",
+          body: "Make Carrie a talker and choose the rest of the compatibility settings for a safe, low-pressure meetup."
+        },
+        {
+          key: :host_from_feed,
+          title: "Open the host flow",
+          body: "Stay in Austin and tap the orange + button in the feed to plan a meetup."
+        },
+        {
+          key: :set_filters,
+          title: "Set the meetup",
+          body: "Choose Hotel Cantina, pick a real time, and narrow Buddy Filters so only the genders Carrie wants to include stay checked."
+        },
+        {
+          key: :wait_for_match,
+          title: "Watch for a match",
+          body: "After posting the meetup, stay on the feed. When the match alert appears, open the meetup and message your buddy."
+        },
+        {
+          key: :coordinate,
+          title: "Coordinate in chat",
+          body: "Use the chat to confirm where Carrie is meeting and how the buddy can spot her in a public space."
+        },
+        {
+          key: :review_meetup,
+          title: "Finish and review",
+          body: "After the meetup, mark it finished and leave a quick review so the app captures how the buddy experience went."
+        }
+      ]
+    end
+
+    def leo_journey_steps
+      [
+        {
+          key: :enter,
+          title: "Enter Leo's story",
+          body: "Use sign up, social login, or log in to start the joiner journey."
+        },
+        {
+          key: :profile,
+          title: "Build the profile",
+          body: "Pick a food avatar and finish the basic profile so Leo can start browsing meetups."
+        },
+        {
+          key: :vibe,
+          title: "Set the vibe",
+          body: "Choose Leo's compatibility settings so the feed can rank the best Chicago matches first."
+        },
+        {
+          key: :discover,
+          title: "Search the feed",
+          body: "Keep Chicago selected, or search Chicago or 312, so Leo can browse local meetups."
+        },
+        {
+          key: :inspect_buddy,
+          title: "Inspect the buddy",
+          body: "Open @spicy_dude at Macho Nacho Cantina, check the vibe, and decide whether to join."
+        },
+        {
+          key: :join_and_chat,
+          title: "Join and coordinate",
+          body: "Tap Join Buddy, then use chat to find the meetup and confirm you're heading in."
+        },
+        {
+          key: :leave_review,
+          title: "Leave a review",
+          body: "After the meal, tag the experience with labels like Friendly, Sharing, Topping Hog, or Late."
+        }
+      ]
+    end
+
+    def generic_journey_steps
+      [
+        { key: :enter, title: "Enter the prototype", body: "Choose a way into the app and start the flow." },
+        { key: :profile, title: "Build the profile", body: "Set the basic identity and avatar." },
+        { key: :vibe, title: "Set the vibe", body: "Choose compatibility settings so the feed can personalize matches." },
+        { key: :feed, title: "Browse the feed", body: "Use the feed to host or join a meetup." }
+      ]
+    end
+
+    def current_state_key_for_carrie_feed(state)
+      if state[:meetup_established] && state[:meetup_mode] == "hosted"
+        :wait_for_match
+      else
+        :host_from_feed
+      end
+    end
+
+    def first_chat_sent?(state)
+      state[:first_chat_sent] || state[:host_sent_intro]
     end
 
     def slug_fragment(value)
