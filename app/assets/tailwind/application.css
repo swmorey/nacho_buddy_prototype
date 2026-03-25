@@ -37,9 +37,9 @@ summary::-webkit-details-marker {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 1.25rem;
+  gap: 1.5rem;
   overflow-y: auto;
-  padding: 1rem;
+  padding: 1rem 1.25rem 1.5rem;
   scrollbar-gutter: stable both-edges;
 }
 
@@ -53,16 +53,23 @@ summary::-webkit-details-marker {
 
 .prototype-shell-stage {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .iphone-frame {
   position: relative;
-  width: min(22.75rem, calc((100dvh - 2.5rem) / 2.18), calc(100dvw - 2rem));
-  min-width: 20rem;
+  width: min(25.75rem, calc((100dvh - 6.5rem) / 2.02), calc(100dvw - 2.25rem));
+  min-width: 23rem;
   border-radius: 3rem;
   background: linear-gradient(180deg, #101114 0%, #292c32 100%);
   padding: 0.72rem;
   box-shadow: 0 40px 90px rgba(43, 27, 7, 0.24);
+}
+
+.prototype-reset-button {
+  align-self: center;
 }
 
 .iphone-screen {
@@ -108,12 +115,12 @@ summary::-webkit-details-marker {
   background: rgba(15, 23, 42, 0.9);
 }
 
-@media (min-width: 90rem) {
+@media (min-width: 64rem) {
   .prototype-shell {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 2rem;
+    gap: clamp(1rem, 1.8vw, 1.75rem);
     overflow: hidden;
     padding: 1.5rem 2rem;
   }
@@ -128,12 +135,15 @@ summary::-webkit-details-marker {
 
   .prototype-shell-stage {
     width: auto;
+    align-items: flex-start;
+    flex: 0 1 auto;
+    min-width: 23rem;
   }
 }
 
 @media (max-height: 760px) {
   .iphone-frame {
-    width: min(21.5rem, calc((100dvh - 2rem) / 2.14), calc(100dvw - 1.5rem));
+    width: min(24rem, calc((100dvh - 5.75rem) / 2.02), calc(100dvw - 1.75rem));
   }
 }
 

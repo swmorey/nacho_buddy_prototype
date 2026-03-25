@@ -40,16 +40,20 @@
     <% end %>
 
     <% if @show_device_frame %>
-      <main class="prototype-shell relative mx-auto h-screen max-w-7xl">
-        <div class="prototype-shell-mobile-lens w-full max-w-[24rem]">
+      <main class="prototype-shell relative mx-auto h-screen w-full max-w-[88rem]">
+        <div class="prototype-shell-mobile-lens w-full max-w-[26rem]">
+          <%= button_to "Reset Prototype", reset_prototype_path, method: :post, class: "prototype-reset-button mb-4 w-full rounded-full border border-white/12 bg-white/6 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
           <%= render "prototype/journey_lens", journey_profile: @journey_profile, compact: true %>
         </div>
 
-        <aside class="prototype-shell-sidebar max-h-[calc(100vh-3rem)] w-[21.5rem] shrink-0 overflow-y-auto rounded-[2.25rem] border border-white/10 bg-[#171b20]/94 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+        <aside class="prototype-shell-sidebar max-h-[calc(100vh-3rem)] min-w-[24rem] max-w-[27rem] shrink-0 overflow-y-auto rounded-[2.25rem] border border-white/10 bg-[#171b20]/94 shadow-[0_24px_60px_rgba(0,0,0,0.24)]">
+          <div class="border-b border-white/8 p-5">
+            <%= button_to "Reset Prototype", reset_prototype_path, method: :post, class: "prototype-reset-button w-full rounded-full border border-white/12 bg-white/6 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
+          </div>
           <%= render "prototype/journey_lens", journey_profile: @journey_profile %>
         </aside>
 
-        <section class="prototype-shell-stage relative flex w-full min-w-[20rem] shrink-0 justify-center">
+        <section class="prototype-shell-stage relative min-w-[23rem] shrink-0">
           <div class="iphone-frame">
             <div class="iphone-screen">
               <div class="iphone-notch"></div>
@@ -86,6 +90,7 @@
               <% end %>
             </div>
           </div>
+
         </section>
       </main>
     <% else %>

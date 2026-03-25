@@ -31,24 +31,5 @@
     <h2 class="mt-3 text-3xl font-semibold leading-tight text-white"><%= journey_profile[:title] %></h2>
     <p class="mt-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#9be0b6]"><%= journey_profile[:label] %></p>
     <p class="mt-4 text-sm leading-6 text-slate-300"><%= journey_profile[:summary] %></p>
-
-    <div class="mt-6 space-y-4">
-      <div class="rounded-[1.5rem] border border-white/8 bg-white/4 p-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff9c4a]">Emotion</p>
-        <p class="mt-2 text-sm leading-6 text-slate-200"><%= journey_profile[:emotion] %></p>
-      </div>
-
-      <div class="rounded-[1.5rem] border border-white/8 bg-white/4 p-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#9be0b6]">Pain Point</p>
-        <p class="mt-2 text-sm leading-6 text-slate-200"><%= journey_profile[:pain_point] %></p>
-      </div>
-
-      <div class="rounded-[1.5rem] border border-white/8 bg-white/4 p-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Opportunity</p>
-        <p class="mt-2 text-sm leading-6 text-slate-200"><%= journey_profile[:opportunity] %></p>
-      </div>
-    </div>
-
-    <%= button_to "Reset Prototype", reset_prototype_path, method: :post, class: "mt-6 w-full rounded-full border border-white/12 bg-white/6 px-4 py-3 text-sm font-semibold text-white transition hover:border-white/18 hover:bg-white/10" %>
   </div>
 <% end %>
