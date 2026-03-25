@@ -31,11 +31,8 @@ Rails.application.configure do
   ssl_enabled = ENV["FORCE_SSL"] == "1"
   config.assume_ssl = ssl_enabled
 
-  # Force all access to the app over SSL and use secure cookies.
+  # Force all access to the app over SSL, emit HSTS, and use secure cookies.
   config.force_ssl = ssl_enabled
-
-  # Dokku/nginx owns the single HSTS policy for this deployment.
-  config.ssl_options = { hsts: false }
 
   # Skip http-to-https redirect for the default health check endpoint.
   # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
