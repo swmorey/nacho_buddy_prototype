@@ -1,18 +1,38 @@
 <nav class="rounded-[1.7rem] border border-slate-200/80 bg-white/95 px-3 py-3 shadow-[0_10px_30px_rgba(15,23,42,0.08)] backdrop-blur-sm">
+  <% meetup_ready = current_state[:meetup_established] %>
   <div class="grid grid-cols-4 items-end text-[10px] font-semibold">
     <%= link_to feed_path, class: nav_classes(@active_tab == :feed) do %>
       <%= nav_icon(:feed, active: @active_tab == :feed) %>
       <span>Feed</span>
     <% end %>
 
-    <%= link_to match_path, class: nav_classes(@active_tab == :meets) do %>
-      <%= nav_icon(:meets, active: @active_tab == :meets) %>
-      <span>Meets</span>
+    <% if @active_tab == :meets && !meetup_ready %>
+      <span class="<%= nav_classes(true) %>">
+        <%= nav_icon(:meets, active: true) %>
+        <span>Meets</span>
+      </span>
+    <% elsif meetup_ready %>
+      <%= link_to match_path, class: nav_classes(@active_tab == :meets) do %>
+        <%= nav_icon(:meets, active: @active_tab == :meets) %>
+        <span>Meets</span>
+      <% end %>
+    <% else %>
+      <span class="<%= nav_classes(false, disabled: true) %>">
+        <%= nav_icon(:meets, active: false) %>
+        <span>Meets</span>
+      </span>
     <% end %>
 
-    <%= link_to chat_path, class: nav_classes(@active_tab == :chat) do %>
-      <%= nav_icon(:chat, active: @active_tab == :chat) %>
-      <span>Chat</span>
+    <% if current_state[:meetup_established] %>
+      <%= link_to chat_path, class: nav_classes(@active_tab == :chat) do %>
+        <%= nav_icon(:chat, active: @active_tab == :chat) %>
+        <span>Chat</span>
+      <% end %>
+    <% else %>
+      <span class="<%= nav_classes(false, disabled: true) %>">
+        <%= nav_icon(:chat, active: false) %>
+        <span>Chat</span>
+      </span>
     <% end %>
 
     <%= link_to profile_path, class: nav_classes(@active_tab == :profile) do %>

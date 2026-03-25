@@ -1,6 +1,7 @@
 class PrototypeController < ApplicationController
   before_action :load_state
   before_action :set_shell_context
+  before_action :ensure_meetup_established!, only: [:match, :add_calendar, :chat, :send_chat, :complete_meal, :review, :submit_review]
 
   def landing
     @show_device_frame = false
@@ -81,12 +82,18 @@ class PrototypeController < ApplicationController
 
   def feed
     @active_tab = :feed
-    @cities = PrototypeCatalog.feed_cities
-    @feed_items = PrototypeCatalog.feed_items_for(current_state[:selected_city])
+    @region = PrototypeCatalog.region_for_query(current_state[:location_query] || current_state[:selected_city])
+    @feed_items = PrototypeCatalog.feed_items_for(current_state[:location_query] || current_state[:selected_city])
+    @location_suggestions = PrototypeCatalog.region_suggestions
+    @quick_locations = PrototypeCatalog.quick_location_tokens_for(current_state[:location_query] || current_state[:selected_city])
   end
 
   def update_feed
-    current_state[:selected_city] = params[:selected_city].presence || current_state[:selected_city]
+    query = params[:location_query].presence || current_state[:location_query] || current_state[:selected_city]
+    region = PrototypeCatalog.region_for_query(query)
+
+    current_state[:location_query] = query
+    current_state[:selected_city] = region[:key] if region
     persist_state!
 
     redirect_to feed_path
@@ -94,15 +101,39 @@ class PrototypeController < ApplicationController
 
   def plan
     @active_tab = :meets
+    @selected_region = PrototypeCatalog.region_for_query(current_state[:selected_city])
+    @plan_locations = PrototypeCatalog.venue_options_for(current_state[:selected_city])
+    @schedule_days = PrototypeCatalog.schedule_days
+    @schedule_slots = PrototypeCatalog.schedule_slots
   end
 
   def save_plan
     current_state[:schedule_place] = params[:schedule_place].presence || current_state[:schedule_place]
-    current_state[:schedule_time] = params[:schedule_time].presence || current_state[:schedule_time]
+    current_state[:schedule_day] = params[:schedule_day].presence || current_state[:schedule_day]
+    current_state[:schedule_slot] = params[:schedule_slot].presence || current_state[:schedule_slot]
+    current_state[:schedule_time] = [current_state[:schedule_day], current_state[:schedule_slot]].join(", ")
     current_state[:schedule_note] = params[:schedule_note].presence || current_state[:schedule_note]
     current_state[:female_only] = params[:female_only] == "1"
-    current_state[:selected_buddy_slug] = current_state[:female_only] ? "queso_queen" : "green_bean"
+    candidate = PrototypeCatalog.match_candidate_for(
+      current_state[:selected_city],
+      female_only: current_state[:female_only],
+      location: current_state[:schedule_place]
+    )
+    current_state[:selected_buddy_slug] = candidate[:slug] if candidate
+    current_state[:meetup_established] = current_state[:selected_buddy_slug].present?
+    current_state[:meetup_mode] = current_state[:meetup_established] ? "hosted" : nil
+    current_state[:chat_messages] = PrototypeCatalog.initial_chat_messages_for(
+      buddy: candidate,
+      meetup_mode: "hosted",
+      location: current_state[:schedule_place],
+      time: current_state[:schedule_time]
+    ) if candidate
     persist_state!
+
+    unless current_state[:meetup_established]
+      flash[:toast] = "No buddy matched that time yet. Try another slot."
+      return redirect_to plan_path
+    end
 
     redirect_to match_path
   end
@@ -113,9 +144,20 @@ class PrototypeController < ApplicationController
   end
 
   def join
-    return redirect_to(feed_path) unless PrototypeCatalog.buddy(params[:slug])
+    buddy = PrototypeCatalog.buddy(params[:slug])
+    return redirect_to(feed_path) unless buddy
 
     current_state[:selected_buddy_slug] = params[:slug]
+    current_state[:meetup_established] = true
+    current_state[:meetup_mode] = "joined"
+    current_state[:schedule_place] = buddy[:location]
+    current_state[:schedule_time] = buddy[:time]
+    current_state[:chat_messages] = PrototypeCatalog.initial_chat_messages_for(
+      buddy: buddy,
+      meetup_mode: "joined",
+      location: current_state[:schedule_place],
+      time: current_state[:schedule_time]
+    )
     persist_state!
 
     redirect_to match_path
@@ -124,15 +166,52 @@ class PrototypeController < ApplicationController
   def match
     @active_tab = :meets
     @buddy = current_buddy
+    @meet_location = current_state[:meetup_mode] == "hosted" ? current_state[:schedule_place] : @buddy[:location]
+    @meet_time = current_state[:schedule_time]
+    @meet_address = if current_state[:meetup_mode] == "hosted"
+      PrototypeCatalog.venue_details(current_state[:selected_city], @meet_location)&.dig(:address) || @buddy[:address]
+    else
+      @buddy[:address]
+    end
   end
 
   def add_calendar
-    flash[:toast] = "Added #{current_buddy[:location]} to your calendar."
+    flash[:toast] = "Added #{current_state[:schedule_place]} at #{current_state[:schedule_time]} to your calendar."
     redirect_to match_path
   end
 
   def chat
+    @active_tab = :chat
     @buddy = current_buddy
+    @meet_location = current_state[:schedule_place]
+    @meet_time = current_state[:schedule_time]
+    @meet_address = PrototypeCatalog.venue_details(current_state[:selected_city], @meet_location)&.dig(:address) || @buddy[:address]
+    seed_chat_messages!
+    @chat_messages = normalized_chat_messages
+  end
+
+  def send_chat
+    message_text = params[:message_text].to_s.squish
+    seed_chat_messages!
+
+    if message_text.present?
+      current_state[:chat_messages] = normalized_chat_messages + [
+        { "sender" => "user", "text" => message_text },
+        {
+          "sender" => "buddy",
+          "text" => PrototypeCatalog.buddy_reply_for(
+            buddy: current_buddy,
+            meetup_mode: current_state[:meetup_mode],
+            location: current_state[:schedule_place]
+          )
+        }
+      ]
+      persist_state!
+    else
+      flash[:toast] = "Type a message first."
+    end
+
+    redirect_to chat_path
   end
 
   def complete_meal
@@ -143,6 +222,8 @@ class PrototypeController < ApplicationController
   def review
     @active_tab = :meets
     @buddy = current_buddy
+    @meet_location = current_state[:schedule_place]
+    @meet_time = current_state[:schedule_time]
     @review_tags = PrototypeCatalog.review_tags
   end
 
@@ -164,18 +245,10 @@ class PrototypeController < ApplicationController
   helper_method :current_state
 
   def current_buddy
-    PrototypeCatalog.buddy(current_state[:selected_buddy_slug]) ||
-      default_buddy_for(current_state[:persona])
+    PrototypeCatalog.buddy(current_state[:selected_buddy_slug])
   end
 
   helper_method :current_buddy
-
-  def default_buddy_for(persona)
-    return PrototypeCatalog.buddy("spicy_dude") if persona == "leo"
-    return PrototypeCatalog.buddy("queso_queen") if current_state[:female_only]
-
-    PrototypeCatalog.buddy("green_bean")
-  end
 
   def load_state
     session[:prototype_state] ||= PrototypeCatalog.default_state_for("guest")
@@ -190,5 +263,28 @@ class PrototypeController < ApplicationController
     @landing_page = action_name == "landing"
     @show_device_frame = action_name != "landing"
     @journey_profile = PrototypeCatalog.persona(current_state[:persona])
+  end
+
+  def ensure_meetup_established!
+    return if current_state[:meetup_established]
+
+    flash[:toast] = "Start or join a meetup first."
+    redirect_to feed_path
+  end
+
+  def normalized_chat_messages
+    Array(current_state[:chat_messages]).map { |message| message.to_h.symbolize_keys }
+  end
+
+  def seed_chat_messages!
+    return if normalized_chat_messages.present?
+
+    current_state[:chat_messages] = PrototypeCatalog.initial_chat_messages_for(
+      buddy: current_buddy,
+      meetup_mode: current_state[:meetup_mode],
+      location: current_state[:schedule_place],
+      time: current_state[:schedule_time]
+    )
+    persist_state!
   end
 end

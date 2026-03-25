@@ -1,6 +1,5 @@
 <% content_for :title, "Nacho Feed" %>
 <% @active_tab = :feed %>
-<% city_labels = { "Austin" => "Austin, TX", "Chicago" => "Chicago, IL", "Detroit" => "Detroit, MI" } %>
 <% floating_plus_index = @feed_items.many? ? 1 : 0 %>
 
 <section class="screen-card pb-6">
@@ -13,17 +12,40 @@
     </div>
   </div>
 
-  <%= form_with url: feed_path, method: :patch, class: "mt-5 flex items-center gap-3 px-1" do %>
-    <div class="flex flex-1 items-center rounded-[1rem] border border-slate-200 bg-white px-4 py-3 shadow-sm">
-      <span class="mr-2 text-sm text-[#ef7e2e]">📍</span>
-      <select id="selected_city" name="selected_city" class="w-full appearance-none bg-transparent text-sm font-semibold italic text-slate-600 outline-none">
-        <% @cities.each do |city| %>
-          <option value="<%= city %>" <%= "selected" if current_state[:selected_city] == city %>><%= city_labels.fetch(city, city) %></option>
-        <% end %>
-      </select>
+  <%= form_with url: feed_path, method: :patch, class: "mt-5 px-1" do %>
+    <div class="flex items-center gap-3">
+      <div class="flex flex-1 items-center rounded-[1rem] border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <span class="mr-2 text-sm text-[#ef7e2e]">📍</span>
+        <input id="location_query" name="location_query" type="text" list="location_suggestions" value="<%= current_state[:location_query] %>" placeholder="Enter city or area code" class="w-full bg-transparent text-sm font-semibold italic text-slate-600 outline-none placeholder:text-slate-300">
+      </div>
+      <%= submit_tag "Search", class: "rounded-[1rem] border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300" %>
     </div>
-    <%= submit_tag "Filters", class: "rounded-[1rem] border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-slate-300" %>
+
+    <datalist id="location_suggestions">
+      <% @location_suggestions.each do |suggestion| %>
+        <option value="<%= suggestion %>"></option>
+      <% end %>
+    </datalist>
+
+    <p class="mt-3 px-1 text-xs font-medium text-slate-500">
+      Enter a city or area code like 312, 404, Austin, or Chicago.
+    </p>
+
+    <p class="mt-2 px-1 text-sm text-slate-500">
+      <% if @region.present? %>
+        Showing <span class="font-semibold text-slate-700"><%= @feed_items.count %></span> nearby meets in
+        <span class="font-semibold text-slate-700"><%= @region[:label] %></span>.
+      <% else %>
+        Showing <span class="font-semibold text-slate-700"><%= @feed_items.count %></span> nearby meets.
+      <% end %>
+    </p>
   <% end %>
+
+  <div class="mt-3 flex flex-wrap gap-2 px-1">
+    <% @quick_locations.each do |shortcut| %>
+      <%= button_to shortcut, feed_path, method: :patch, params: { location_query: shortcut }, class: "rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-500 shadow-sm transition hover:border-[#ef7e2e] hover:text-[#ef7e2e]" %>
+    <% end %>
+  </div>
 
   <div class="mt-6 space-y-4">
     <% @feed_items.each_with_index do |buddy, index| %>
@@ -47,6 +69,12 @@
                   <span class="text-[#ef7e2e]">🕒</span>
                   <span><%= buddy[:time] %></span>
                 </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <% buddy[:vibe].first(2).each do |vibe| %>
+                  <span class="rounded-full bg-[#fff4e8] px-2.5 py-1 text-[11px] font-semibold text-[#e77725]"><%= vibe %></span>
+                <% end %>
               </div>
             </div>
           </div>

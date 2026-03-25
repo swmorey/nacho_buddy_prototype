@@ -17,8 +17,10 @@ module PrototypeHelper
     link_to label, fallback_path, **options, data: data
   end
 
-  def nav_classes(active)
-    if active
+  def nav_classes(active, disabled: false)
+    if disabled
+      "flex flex-col items-center gap-1 text-slate-300/70"
+    elsif active
       "flex flex-col items-center gap-1 text-[#ef7e2e]"
     else
       "flex flex-col items-center gap-1 text-slate-400"

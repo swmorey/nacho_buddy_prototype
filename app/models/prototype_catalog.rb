@@ -160,6 +160,153 @@ class PrototypeCatalog
     }
   }.freeze
 
+  FEED_REGIONS = {
+    "Austin" => {
+      key: "Austin",
+      label: "Austin, TX",
+      area_codes: ["512", "737"],
+      aliases: ["austin", "atx", "787", "78701", "78704", "downtown austin"],
+      venues: [
+        { name: "Hotel Cantina", address: "401 Congress Ave, Austin, TX" },
+        { name: "Congress Cantina", address: "205 Congress Ave, Austin, TX" },
+        { name: "South Lamar Social", address: "1505 S Lamar Blvd, Austin, TX" },
+        { name: "Barton Springs Tap", address: "1800 Barton Springs Rd, Austin, TX" },
+        { name: "East Side Queso Co.", address: "1211 E 6th St, Austin, TX" }
+      ]
+    },
+    "Chicago" => {
+      key: "Chicago",
+      label: "Chicago, IL",
+      area_codes: ["312", "773", "872"],
+      aliases: ["chicago", "loop", "606", "60601", "60611", "river north"],
+      venues: [
+        { name: "Macho Nacho Cantina", address: "123 Taco St, Chicago, IL" },
+        { name: "Blue Corn Bar", address: "77 Lake St, Chicago, IL" },
+        { name: "Main St. Pub", address: "21 Clark St, Chicago, IL" },
+        { name: "Riverwalk Rooftop", address: "8 Wacker Dr, Chicago, IL" },
+        { name: "Corner Booth Cafe", address: "210 W Lake St, Chicago, IL" }
+      ]
+    },
+    "Detroit" => {
+      key: "Detroit",
+      label: "Detroit, MI",
+      area_codes: ["313", "248", "734"],
+      aliases: ["detroit", "midtown", "482", "48226", "downtown detroit"],
+      venues: [
+        { name: "Main St. Pub", address: "14 Main St, Detroit, MI" },
+        { name: "Tin Roof Tavern", address: "9 Woodward Ave, Detroit, MI" },
+        { name: "Corktown Cantina", address: "1711 Michigan Ave, Detroit, MI" },
+        { name: "Midtown Nacho Bar", address: "4120 Cass Ave, Detroit, MI" },
+        { name: "Riverfront Social", address: "600 Renaissance Center, Detroit, MI" }
+      ]
+    },
+    "Atlanta" => {
+      key: "Atlanta",
+      label: "Atlanta, GA",
+      area_codes: ["404", "470", "678"],
+      aliases: ["atlanta", "303", "30303", "30308", "midtown atlanta"],
+      venues: [
+        { name: "Peachtree Patio", address: "250 Peachtree St, Atlanta, GA" },
+        { name: "BeltLine Cantina", address: "675 Ponce De Leon Ave NE, Atlanta, GA" },
+        { name: "Hotel Valencia Lounge", address: "200 Peachtree Rd NE, Atlanta, GA" },
+        { name: "Midtown Margarita Bar", address: "950 W Peachtree St NW, Atlanta, GA" },
+        { name: "Krog Street Nachos", address: "99 Krog St NE, Atlanta, GA" }
+      ]
+    },
+    "Grand Rapids" => {
+      key: "Grand Rapids",
+      label: "Grand Rapids, MI",
+      area_codes: ["616"],
+      aliases: ["grand rapids", "495", "49503", "downtown grand rapids"],
+      venues: [
+        { name: "Bridge St. Tap", address: "401 Bridge St NW, Grand Rapids, MI" },
+        { name: "Founders Patio", address: "235 Grandville Ave SW, Grand Rapids, MI" },
+        { name: "Canal Street Cantina", address: "38 Fulton St W, Grand Rapids, MI" },
+        { name: "Monroe Center Social", address: "40 Monroe Center St NW, Grand Rapids, MI" },
+        { name: "Heritage Hill Nachos", address: "610 Cherry St SE, Grand Rapids, MI" }
+      ]
+    },
+    "Traverse City" => {
+      key: "Traverse City",
+      label: "Traverse City, MI",
+      area_codes: ["231"],
+      aliases: ["traverse city", "496", "49684", "tc"],
+      venues: [
+        { name: "Harbor Cantina", address: "318 Front St, Traverse City, MI" },
+        { name: "State Street Pub", address: "230 E State St, Traverse City, MI" },
+        { name: "Boardwalk Nachos", address: "615 E Front St, Traverse City, MI" },
+        { name: "Cherry Capital Tap", address: "120 Park St, Traverse City, MI" },
+        { name: "West Bay Social", address: "127 W Grandview Pkwy, Traverse City, MI" }
+      ]
+    },
+    "Nashville" => {
+      key: "Nashville",
+      label: "Nashville, TN",
+      area_codes: ["615"],
+      aliases: ["nashville", "372", "37203", "broadway"],
+      venues: [
+        { name: "Broadway Bites", address: "201 Broadway, Nashville, TN" },
+        { name: "East Nashville Nachos", address: "1012 Woodland St, Nashville, TN" },
+        { name: "Gulch Patio Bar", address: "404 12th Ave S, Nashville, TN" },
+        { name: "Printer's Alley Cantina", address: "215 3rd Ave N, Nashville, TN" },
+        { name: "Music Row Taproom", address: "1600 Division St, Nashville, TN" }
+      ]
+    },
+    "Phoenix" => {
+      key: "Phoenix",
+      label: "Phoenix, AZ",
+      area_codes: ["602", "480"],
+      aliases: ["phoenix", "850", "85004", "downtown phoenix"],
+      venues: [
+        { name: "Roosevelt Row Cantina", address: "801 N 2nd St, Phoenix, AZ" },
+        { name: "Desert Lime Lounge", address: "2 E Jefferson St, Phoenix, AZ" },
+        { name: "Camelback Patio", address: "2101 E Camelback Rd, Phoenix, AZ" },
+        { name: "Saguaro Social", address: "50 W Jefferson St, Phoenix, AZ" },
+        { name: "Sunset Nacho Bar", address: "1201 N Central Ave, Phoenix, AZ" }
+      ]
+    }
+  }.freeze
+
+  GENERATED_VIBES = [
+    ["Talker", "Share Plate", "Beer"],
+    ["Quiet Type", "Separate Plates", "Water"],
+    ["Talker", "Messy Eater", "Margaritas"],
+    ["Quiet Type", "Share Plate", "Beer"],
+    ["Talker", "Separate Plates", "Water"],
+    ["Quiet Type", "Messy Eater", "Margaritas"]
+  ].freeze
+
+  GENERATED_NOTES = [
+    "Looking for an easy public meetup with a quick plate and no pressure to linger.",
+    "Down for relaxed conversation, a shared appetizer, and a straightforward split.",
+    "Traveling through town and mostly wants a friendly bite before heading back out.",
+    "Prefers crowded, public spots where finding the table is easy and the vibe stays casual.",
+    "Trying the app for the story and hoping the nachos are better than average.",
+    "Mostly here for chips, queso, and a low-stakes reason to meet someone new."
+  ].freeze
+
+  GENERATED_MESSAGES = [
+    "I grabbed a spot near the window if you want to head over.",
+    "I’m by the host stand in a denim jacket.",
+    "Already ordered waters and I’m near the neon sign.",
+    "I found a booth in the back corner. Easy to spot.",
+    "Meet me at the bar rail on the left side.",
+    "I’m at the high-top near the patio door."
+  ].freeze
+
+  HANDLE_PREFIXES = %w[
+    crunchy saucy queso guac cantina salty lime crispy nacho tortilla bean jalapeno
+    salsa cheddar spicy snack tipsy breezy loaded molten dusty rogue
+  ].freeze
+
+  HANDLE_SUFFIXES = %w[
+    rover bandit captain pal goblin whisperer navigator mate drifter pirate sprinter
+    cowboy local paladin gremlin scout sidekick dreamboat sidecar skipper pilot
+  ].freeze
+
+  SCHEDULE_DAYS = ["Today", "Tomorrow", "Friday", "Saturday"].freeze
+  SCHEDULE_SLOTS = ["5:45 PM", "6:15 PM", "6:45 PM", "7:15 PM", "7:45 PM", "8:15 PM"].freeze
+
   BUDDIES = {
     "guac_star" => {
       slug: "guac_star",
@@ -336,6 +483,7 @@ class PrototypeCatalog
 
     def default_state_for(persona)
       template = persona(persona)
+      schedule_day, schedule_slot = split_schedule_time(template[:defaults][:schedule_time])
 
       {
         persona: template[:key],
@@ -349,11 +497,17 @@ class PrototypeCatalog
         eating_style: template[:defaults][:eating_style],
         drinks: template[:defaults][:drinks],
         selected_city: template[:defaults][:selected_city],
+        location_query: region_label(template[:defaults][:selected_city]),
         schedule_place: template[:defaults][:schedule_place],
+        schedule_day: schedule_day,
+        schedule_slot: schedule_slot,
         schedule_time: template[:defaults][:schedule_time],
         schedule_note: template[:defaults][:schedule_note],
         female_only: false,
-        selected_buddy_slug: template[:defaults][:selected_buddy_slug],
+        meetup_established: false,
+        meetup_mode: nil,
+        selected_buddy_slug: nil,
+        chat_messages: [],
         review_score: template[:defaults][:review_score],
         review_tags: template[:defaults][:review_tags]
       }
@@ -370,22 +524,166 @@ class PrototypeCatalog
     end
 
     def feed_cities
-      BUDDIES.values.map { |buddy| buddy[:city] }.uniq
+      FEED_REGIONS.keys
     end
 
-    def feed_items_for(city)
-      items = BUDDIES.values
-      return items if city.blank?
+    def feed_items_for(query)
+      region = region_for_query(query)
+      items = all_buddies.values
+      return items unless region
 
-      items.select { |item| item[:city] == city }
+      items.select { |item| item[:city] == region[:key] }
+        .sort_by { |item| [BUDDIES.key?(item[:slug]) ? 0 : 1, item[:location], item[:username]] }
     end
 
     def buddy(slug)
-      BUDDIES[slug.to_s]
+      all_buddies[slug.to_s]
     end
 
     def avatar(key)
       AVATARS.find { |item| item[:key] == key.to_s } || AVATARS.first
+    end
+
+    def region_for_query(query)
+      raw = query.to_s.strip
+      return FEED_REGIONS[raw] if FEED_REGIONS.key?(raw)
+
+      normalized = raw.downcase
+      digits = raw.gsub(/\D/, "")
+
+      FEED_REGIONS.values.find do |region|
+        region[:label].downcase == normalized ||
+          region[:key].downcase == normalized ||
+          region[:aliases].any? { |alias_value| alias_value.downcase == normalized } ||
+          region[:area_codes].include?(digits[0, 3]) ||
+          region[:aliases].any? { |alias_value| normalized.length > 2 && alias_value.downcase.include?(normalized) }
+      end
+    end
+
+    def region_label(key)
+      FEED_REGIONS.fetch(key.to_s, {})[:label] || key.to_s
+    end
+
+    def region_suggestions
+      FEED_REGIONS.values.flat_map do |region|
+        [region[:label], *region[:area_codes], *region[:aliases].take(2)]
+      end.uniq
+    end
+
+    def quick_location_tokens_for(query)
+      region = region_for_query(query)
+      base_tokens = if region
+        [region[:label], region[:key], *region[:area_codes].first(2)]
+      else
+        ["Austin, TX", "Chicago, IL", "312", "404"]
+      end
+
+      (base_tokens + ["Detroit, MI", "Nashville, TN"]).uniq.first(6)
+    end
+
+    def venue_options_for(region_key)
+      region = region_for_query(region_key)
+      return [] unless region
+
+      region[:venues].map { |venue| venue[:name] }
+    end
+
+    def venue_details(region_key, venue_name)
+      region = region_for_query(region_key)
+      return unless region
+
+      region[:venues].find { |venue| venue[:name] == venue_name }
+    end
+
+    def schedule_days
+      SCHEDULE_DAYS
+    end
+
+    def schedule_slots
+      SCHEDULE_SLOTS
+    end
+
+    def match_candidate_for(region_key, female_only: false, location: nil)
+      candidates = feed_items_for(region_key)
+      candidates = candidates.select { |item| item[:gender] == "Woman" } if female_only
+      candidates = candidates.sort_by { |item| item[:location] == location ? 0 : 1 } if location.present?
+      candidates.first
+    end
+
+    def all_buddies
+      @all_buddies ||= BUDDIES.merge(generated_buddies)
+    end
+
+    def initial_chat_messages_for(buddy:, meetup_mode:, location:, time:)
+      intro = if meetup_mode == "hosted"
+        "I can meet you at #{location} #{time}. I’ll grab a public table when I get there."
+      else
+        buddy[:message]
+      end
+
+      [{ "sender" => "buddy", "text" => intro }]
+    end
+
+    def buddy_reply_for(buddy:, meetup_mode:, location:)
+      if meetup_mode == "hosted"
+        [
+          "Perfect. I’ll head to #{location} in a few.",
+          "Sounds good. I’ll be at #{location} and keep an eye out for you.",
+          "Great. I’ll grab a spot at #{location} where it stays public and easy to find."
+        ].sample
+      else
+        [
+          "Nice. I’m still at #{location}, so just wave when you walk in.",
+          "Perfect. I’ve got the table and the chips are safe for now.",
+          "See you soon. I’m easy to spot once you get inside."
+        ].sample
+      end
+    end
+
+    private
+
+    def generated_buddies
+      @generated_buddies ||= FEED_REGIONS.values.each_with_index.each_with_object({}) do |(region, region_index), items|
+        region[:venues].each_with_index do |venue, venue_index|
+          4.times do |offset|
+            seed = (region_index * 100) + (venue_index * 4) + offset
+            handle = generated_handle(seed)
+            slug = "#{slug_fragment(region[:key])}_#{slug_fragment(handle.delete("@"))}_#{offset + 1}"
+            vibe = GENERATED_VIBES[seed % GENERATED_VIBES.length]
+
+            items[slug] = {
+              slug: slug,
+              username: handle,
+              avatar: AVATARS[(seed + 2) % AVATARS.length][:key],
+              gender: ["Woman", "Man", "Non-binary", "Prefer not to say"][seed % 4],
+              city: region[:key],
+              location: venue[:name],
+              address: venue[:address],
+              time: "#{SCHEDULE_DAYS[seed % SCHEDULE_DAYS.length]}, #{SCHEDULE_SLOTS[seed % SCHEDULE_SLOTS.length]}",
+              badge: seed.even? ? "#{90 + (seed % 9)}% Match" : "4.#{5 + (seed % 5)} Rating",
+              note: GENERATED_NOTES[seed % GENERATED_NOTES.length],
+              vibe: vibe,
+              review_tags: vibe.include?("Share Plate") ? ["Friendly", "Sharing"] : ["Friendly"],
+              message: GENERATED_MESSAGES[seed % GENERATED_MESSAGES.length]
+            }
+          end
+        end
+      end
+    end
+
+    def generated_handle(seed)
+      prefix = HANDLE_PREFIXES[seed % HANDLE_PREFIXES.length]
+      suffix = HANDLE_SUFFIXES[(seed / HANDLE_PREFIXES.length) % HANDLE_SUFFIXES.length]
+      "@#{prefix}_#{suffix}"
+    end
+
+    def slug_fragment(value)
+      value.to_s.downcase.gsub(/[^a-z0-9]+/, "_").gsub(/\A_+|_+\z/, "")
+    end
+
+    def split_schedule_time(schedule_time)
+      day, slot = schedule_time.to_s.split(", ", 2)
+      [day.presence || SCHEDULE_DAYS.first, slot.presence || SCHEDULE_SLOTS[3]]
     end
   end
 end

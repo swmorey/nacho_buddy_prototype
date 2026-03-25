@@ -38,6 +38,7 @@ Rails.application.routes.draw do
   post "match/calendar", to: "prototype#add_calendar", as: :add_calendar
 
   get "chat", to: "prototype#chat"
+  post "chat/reply", to: "prototype#send_chat", as: :reply_chat
   post "chat/complete", to: "prototype#complete_meal", as: :complete_meal
 
   get "review", to: "prototype#review"

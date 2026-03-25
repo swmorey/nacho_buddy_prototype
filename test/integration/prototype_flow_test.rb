@@ -69,16 +69,22 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_includes response.body, "Nacho Feed"
     assert_includes response.body, "Austin, TX"
+    assert_includes response.body, "Hotel Cantina"
+
+    get chat_path
+    follow_redirect!
+    assert_includes response.body, "Start or join a meetup first."
 
     get plan_path
     assert_includes response.body, "+ Set Buddy Filters"
 
-    patch plan_path, params: { schedule_place: "Hotel Cantina", schedule_time: "Today, 7:00 PM", schedule_note: "Public lobby meetup.", female_only: "1" }
+    patch plan_path, params: { schedule_place: "Hotel Cantina", schedule_day: "Today", schedule_slot: "7:15 PM", schedule_note: "Public lobby meetup.", female_only: "1" }
     follow_redirect!
 
     assert_response :success
     assert_includes response.body, "@queso_queen"
     assert_includes response.body, "Hotel Cantina"
+    assert_includes response.body, "Today, 7:15 PM"
   end
 
   test "leo can join spicy dude and leave a review" do
@@ -113,6 +119,16 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "@jalapeno_business"
     assert_includes response.body, "@mildly_spicy"
 
+    patch feed_path, params: { location_query: "404" }
+    follow_redirect!
+    assert_includes response.body, "Atlanta, GA"
+    assert_includes response.body, "Peachtree Patio"
+
+    patch feed_path, params: { location_query: "312" }
+    follow_redirect!
+    assert_includes response.body, "Chicago, IL"
+    assert_includes response.body, "Macho Nacho Cantina"
+
     get buddy_details_path(slug: "spicy_dude")
     assert_includes response.body, "Join Buddy"
     assert_includes response.body, "Messy Eater"
@@ -123,6 +139,11 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
 
     get chat_path
     assert_includes response.body, "Look for the red shirt!"
+    assert_includes response.body, "Macho Nacho Cantina"
+
+    post reply_chat_path, params: { message_text: "Heading in now." }
+    follow_redirect!
+    assert_includes response.body, "Heading in now."
 
     post complete_meal_path
     follow_redirect!
