@@ -18,7 +18,26 @@ class PrototypeCatalog
     { key: "pretzel", emoji: "🥨", label: "Snack Pirate" }
   ].freeze
 
-  REVIEW_TAGS = ["Friendly", "Sharing", "Topping Hog", "Late"].freeze
+  REVIEW_MOODS = [
+    { value: "sad", emoji: "😕", label: "Not great" },
+    { value: "neutral", emoji: "😐", label: "Just okay" },
+    { value: "happy", emoji: "😊", label: "Good time" }
+  ].freeze
+
+  REVIEW_TIMING = [
+    { value: "late", emoji: "⌛", label: "Late" },
+    { value: "on_time", emoji: "⏰", label: "On time" }
+  ].freeze
+
+  REVIEW_SHARING = [
+    { value: "hog", emoji: "😬", label: "Topping hog" },
+    { value: "good_sharer", emoji: "🤝", label: "Good sharer" }
+  ].freeze
+
+  REVIEW_MEET_AGAIN = [
+    { value: "yes", emoji: "👍", label: "Yes" },
+    { value: "no", emoji: "👎", label: "No" }
+  ].freeze
   USERNAMES = [
     "@spicy_dude",
     "@green_bean",
@@ -167,8 +186,10 @@ class PrototypeCatalog
         schedule_place: "Hotel Cantina",
         schedule_time: "Today, 7:00 PM",
         selected_buddy_slug: "green_bean",
-        review_score: "4",
-        review_tags: ["Friendly"]
+        review_mood: "neutral",
+        review_timing: "on_time",
+        review_sharing: "good_sharer",
+        review_meet_again: "yes"
       }
     },
     "carrie" => {
@@ -209,8 +230,10 @@ class PrototypeCatalog
         schedule_place: "Hotel Valencia Lounge",
         schedule_time: "Today, 7:00 PM",
         selected_buddy_slug: "queso_queen",
-        review_score: "5",
-        review_tags: ["Friendly", "Sharing"]
+        review_mood: "happy",
+        review_timing: "on_time",
+        review_sharing: "good_sharer",
+        review_meet_again: "yes"
       }
     },
     "leo" => {
@@ -251,8 +274,10 @@ class PrototypeCatalog
         schedule_place: "Macho Nacho Cantina",
         schedule_time: "Today, 8:30 PM",
         selected_buddy_slug: "spicy_dude",
-        review_score: "2",
-        review_tags: ["Topping Hog", "Late"]
+        review_mood: "sad",
+        review_timing: "late",
+        review_sharing: "hog",
+        review_meet_again: "no"
       }
     }
   }.freeze
@@ -407,7 +432,6 @@ class PrototypeCatalog
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
       vibe: ["quiet", "share_plate", "drink_whatever", "low_key", "quick_bite"],
-      review_tags: ["Friendly", "Sharing"],
       message: "Already grabbed a booth by the window."
     },
     "green_bean" => {
@@ -421,7 +445,6 @@ class PrototypeCatalog
       time: "Today, 6:30 PM",
       badge: "4.8 Rating",
       vibe: ["conversation_flexible", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
-      review_tags: ["Friendly", "Sharing"],
       message: "Hey! Grab the high-top by the front window."
     },
     "spicy_dude" => {
@@ -435,7 +458,6 @@ class PrototypeCatalog
       time: "Today, 8:30 PM",
       badge: "98% Match",
       vibe: ["talker", "messy_eater", "lets_party", "up_for_laughs", "hang_a_while"],
-      review_tags: ["Topping Hog", "Late"],
       message: "Hey! I'm waiting at the bar. Look for the red shirt!"
     },
     "jalapeno_business" => {
@@ -449,7 +471,6 @@ class PrototypeCatalog
       time: "Today, 8:15 PM",
       badge: "4.7 Rating",
       vibe: ["talker", "separate_plates", "drink_whatever", "up_for_laughs", "quick_bite"],
-      review_tags: ["Friendly"],
       message: "I’m at the corner table near the neon sign."
     },
     "chips_n_giggles" => {
@@ -463,7 +484,6 @@ class PrototypeCatalog
       time: "Tomorrow, 6:45 PM",
       badge: "92% Match",
       vibe: ["quiet", "share_plate", "no_alcohol", "low_key", "hang_a_while"],
-      review_tags: ["Sharing"],
       message: "Meet me upstairs near the heaters."
     },
     "mildly_spicy" => {
@@ -477,7 +497,6 @@ class PrototypeCatalog
       time: "Tonight, 6:40 PM",
       badge: "4.8 Rating",
       vibe: ["quiet", "separate_plates", "no_alcohol", "low_key", "quick_bite"],
-      review_tags: ["Friendly", "Sharing"],
       message: "I grabbed the back booth near the plants."
     },
     "salsa_cowboy" => {
@@ -491,7 +510,6 @@ class PrototypeCatalog
       time: "Tomorrow, 7:20 PM",
       badge: "95% Match",
       vibe: ["talker", "share_plate", "drink_whatever", "up_for_laughs", "hang_a_while"],
-      review_tags: ["Friendly"],
       message: "I’m near the patio heaters by the host stand."
     },
     "queso_queen" => {
@@ -505,7 +523,6 @@ class PrototypeCatalog
       time: "Today, 7:00 PM",
       badge: "4.9 Rating",
       vibe: ["talker", "share_plate", "no_alcohol", "low_key", "quick_bite"],
-      review_tags: ["Friendly", "Sharing"],
       message: "I’m at the lobby lounge in the yellow jacket. Public spot, easy to find."
     },
     "hot_sauce_boss" => {
@@ -519,7 +536,6 @@ class PrototypeCatalog
       time: "Tomorrow, 7:30 PM",
       badge: "4.6 Rating",
       vibe: ["talker", "messy_eater", "drink_whatever", "up_for_laughs", "quick_bite"],
-      review_tags: ["Late"],
       message: "I’m just getting seated now."
     },
     "loaded_chip" => {
@@ -533,7 +549,6 @@ class PrototypeCatalog
       time: "Tomorrow, 7:15 PM",
       badge: "4.5 Rating",
       vibe: ["conversation_flexible", "separate_plates", "drink_whatever", "low_key", "hang_a_while"],
-      review_tags: ["Friendly"],
       message: "I’m posted up by the TV wall."
     }
   }.freeze
@@ -543,8 +558,20 @@ class PrototypeCatalog
       AVATARS
     end
 
-    def review_tags
-      REVIEW_TAGS
+    def review_moods
+      REVIEW_MOODS
+    end
+
+    def review_timing_options
+      REVIEW_TIMING
+    end
+
+    def review_sharing_options
+      REVIEW_SHARING
+    end
+
+    def review_meet_again_options
+      REVIEW_MEET_AGAIN
     end
 
     def gender_options
@@ -604,8 +631,10 @@ class PrototypeCatalog
         meetup_mode: nil,
         selected_buddy_slug: nil,
         chat_messages: [],
-        review_score: template[:defaults][:review_score],
-        review_tags: template[:defaults][:review_tags],
+        review_mood: template[:defaults][:review_mood],
+        review_timing: template[:defaults][:review_timing],
+        review_sharing: template[:defaults][:review_sharing],
+        review_meet_again: template[:defaults][:review_meet_again],
         first_chat_sent: false,
         host_sent_intro: false,
         journey_complete: false
@@ -653,12 +682,15 @@ class PrototypeCatalog
 
       current_key = current_journey_step_key(persona_key, state, action_name)
       current_index = steps.index { |step| step[:key] == current_key } || 0
+      journey_complete = state[:journey_complete]
 
       {
         current_index: current_index,
         total_steps: steps.length,
         steps: steps.each_with_index.map do |step, index|
-          status = if index < current_index
+          status = if journey_complete
+            :complete
+          elsif index < current_index
             :complete
           elsif index == current_index
             :current
@@ -844,19 +876,11 @@ class PrototypeCatalog
               time: "#{SCHEDULE_DAYS[seed % SCHEDULE_DAYS.length]}, #{SCHEDULE_SLOTS[seed % SCHEDULE_SLOTS.length]}",
               badge: seed.even? ? "#{90 + (seed % 9)}% Match" : "4.#{5 + (seed % 5)} Rating",
               vibe: vibe,
-              review_tags: generated_review_tags_for(vibe),
               message: GENERATED_MESSAGES[seed % GENERATED_MESSAGES.length]
             }
           end
         end
       end
-    end
-
-    def generated_review_tags_for(vibe)
-      return ["Topping Hog"] if vibe.include?("messy_eater")
-      return ["Friendly", "Sharing"] if vibe.any? { |value| ["share_plate", "plate_flexible"].include?(value) }
-
-      ["Friendly"]
     end
 
     def compatibility_score(key, seeker_value, candidate_value)
@@ -927,7 +951,7 @@ class PrototypeCatalog
       [
         {
           key: :enter,
-          title: "Enter Carrie's story",
+          title: "Sign in or register",
           body: "On the welcome screen, choose any way into the app, then continue into Carrie's setup flow."
         },
         {
@@ -958,12 +982,12 @@ class PrototypeCatalog
         {
           key: :coordinate,
           title: "Coordinate in chat",
-          body: "From the meetup screen, open chat if needed, send the first message in the reply box, and use chat to coordinate the meetup details."
+          body: "From the meetup screen, open chat, send the first message, and use chat to coordinate the meetup details."
         },
         {
           key: :review_meetup,
           title: "Finish and review",
-          body: "After the first chat message is sent, click Mark Meetup Finished, choose the review tags that fit the meetup, and submit the review to complete the journey."
+          body: "After the first chat message is sent, click Mark Meetup Finished, choose the quick emoji review options, and submit the review to complete the journey."
         }
       ]
     end
@@ -972,7 +996,7 @@ class PrototypeCatalog
       [
         {
           key: :enter,
-          title: "Enter Leo's story",
+          title: "Sign in or register",
           body: "On the welcome screen, choose any way into the app, then continue into Leo's setup flow."
         },
         {
@@ -998,19 +1022,19 @@ class PrototypeCatalog
         {
           key: :join_and_chat,
           title: "Join and coordinate",
-          body: "After joining, open chat if needed, send the first message in the reply box, and use chat to confirm the meetup is happening."
+          body: "After joining, open chat, send the first message, and use chat to confirm the meetup is happening."
         },
         {
           key: :leave_review,
           title: "Leave a review",
-          body: "After the first chat message is sent, click Mark Meetup Finished, choose the review tags that fit the meetup, and submit the review."
+          body: "After the first chat message is sent, click Mark Meetup Finished, choose the quick emoji review options, and submit the review."
         }
       ]
     end
 
     def generic_journey_steps
       [
-        { key: :enter, title: "Enter the prototype", body: "Choose a way into the app and start the flow." },
+        { key: :enter, title: "Sign in or register", body: "Choose a way into the app and start the flow." },
         { key: :profile, title: "Build the profile", body: "Set the basic identity and avatar." },
         { key: :vibe, title: "Set the vibe", body: "Choose compatibility settings so the feed can personalize matches." },
         { key: :feed, title: "Browse the feed", body: "Use the feed to host or join a meetup." }

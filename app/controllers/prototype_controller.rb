@@ -245,12 +245,17 @@ class PrototypeController < ApplicationController
     @buddy = current_buddy
     @meet_location = current_state[:schedule_place]
     @meet_time = current_state[:schedule_time]
-    @review_tags = PrototypeCatalog.review_tags
+    @review_moods = PrototypeCatalog.review_moods
+    @review_timing_options = PrototypeCatalog.review_timing_options
+    @review_sharing_options = PrototypeCatalog.review_sharing_options
+    @review_meet_again_options = PrototypeCatalog.review_meet_again_options
   end
 
   def submit_review
-    current_state[:review_tags] = Array(params[:review_tags]).reject(&:blank?)
-    current_state[:review_score] = params[:review_score].presence || current_state[:review_score]
+    current_state[:review_mood] = params[:review_mood].presence || current_state[:review_mood]
+    current_state[:review_timing] = params[:review_timing].presence || current_state[:review_timing]
+    current_state[:review_sharing] = params[:review_sharing].presence || current_state[:review_sharing]
+    current_state[:review_meet_again] = params[:review_meet_again].presence || current_state[:review_meet_again]
     current_state[:journey_complete] = true
     persist_state!
     redirect_to review_path

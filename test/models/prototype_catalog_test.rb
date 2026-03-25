@@ -105,6 +105,8 @@ class PrototypeCatalogTest < ActiveSupport::TestCase
     assert_equal "Watch for a match", matched_guide[:steps][matched_guide[:current_index]][:title]
     assert_equal "Finish and review", messaged_guide[:steps][messaged_guide[:current_index]][:title]
     assert_equal "Finish and review", review_guide[:steps][review_guide[:current_index]][:title]
+    completed_guide = PrototypeCatalog.journey_guide_for("carrie", matched_state.merge(journey_complete: true), "submit_review")
+    assert_equal :complete, completed_guide[:steps].last[:status]
   end
 
   test "journey guide tracks leo's join-and-review path" do

@@ -190,9 +190,15 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
 
     post complete_meal_path
     follow_redirect!
-    assert_includes response.body, "How was the meetup?"
+    assert_includes response.body, "How did the meetup go?"
+    assert_includes response.body, "Would you meet with them again?"
 
-    patch review_path, params: { review_score: "4", review_tags: ["Friendly", "Sharing"] }
+    patch review_path, params: {
+      review_mood: "happy",
+      review_timing: "on_time",
+      review_sharing: "good_sharer",
+      review_meet_again: "yes"
+    }
     follow_redirect!
     assert_includes response.body, "Journey Complete"
     assert_includes response.body, "Return to Landing Page"
