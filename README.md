@@ -34,6 +34,25 @@ bin/rails tailwindcss:build
 
 The app includes a `Procfile` and is structured to be deployable on Dokku or a similar Rails-friendly host.
 
+### Dokku
+
+Expected production env:
+- `SECRET_KEY_BASE`
+- `RAILS_SERVE_STATIC_FILES=1`
+- `APP_HOST` set to the final hostname
+- `DATABASE_URL` provided by a linked Dokku Postgres service
+
+Typical setup:
+
+```bash
+dokku apps:create nachobuddy
+dokku postgres:create nachobuddy-db
+dokku postgres:link nachobuddy-db nachobuddy
+dokku config:set nachobuddy RAILS_SERVE_STATIC_FILES=1 APP_HOST=your-domain.example.com SECRET_KEY_BASE=your-secret
+git remote add dokku dokku@your-server:nachobuddy
+git push dokku main
+```
+
 ## Notes
 
 - Persona research PDFs and wireframe reference images are intentionally not included in version control.
