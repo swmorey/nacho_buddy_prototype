@@ -1,12 +1,10 @@
 <% content_for :title, "NachoBuddy Interactive Prototype" %>
-<% logo_asset = Rails.application.assets.load_path.find("logos/logo.png") %>
-
 <section class="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-12 lg:px-8">
   <div class="grid grid-cols-1 gap-y-10 md:grid-cols-12 md:gap-x-6">
     <div class="md:col-span-4">
       <div class="flex justify-start">
         <div class="flex aspect-square w-full max-w-[15rem] items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-white/6 p-4 shadow-[0_22px_55px_rgba(0,0,0,0.22)] backdrop-blur sm:max-w-[17rem] md:max-w-none">
-          <%= image_tag "/assets/#{logo_asset.digested_path}", alt: "NachoBuddy logo", class: "h-full w-full object-contain drop-shadow-[0_18px_40px_rgba(255,159,58,0.32)]" %>
+          <%= image_tag "logos/logo.jpg", alt: "NachoBuddy logo", class: "h-full w-full object-contain drop-shadow-[0_18px_40px_rgba(255,159,58,0.32)]", fetchpriority: "high", decoding: "async" %>
         </div>
       </div>
     </div>
@@ -62,7 +60,7 @@
           <div class="grid gap-0">
             <div class="border-b border-white/8 bg-[linear-gradient(180deg,#1d2329_0%,#161a1f_100%)] p-6">
               <div class="overflow-hidden rounded-[1.85rem] border border-white/8 bg-[#111417]">
-                <%= image_tag persona[:portrait], alt: "#{persona[:title]} illustration", class: "block aspect-[16/10] w-full object-cover object-center" %>
+                <%= image_tag persona[:portrait], alt: "#{persona[:title]} illustration", class: "block aspect-[16/10] w-full object-cover object-center", loading: "lazy", decoding: "async" %>
               </div>
             </div>
 
