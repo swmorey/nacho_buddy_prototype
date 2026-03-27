@@ -957,7 +957,7 @@ class PrototypeCatalog
         {
           key: :profile,
           title: "Build the profile",
-          body: "On Create your Nacho Profile!, choose an avatar, set the profile details how Carrie wants them, and click Continue."
+          body: "On Create your Nacho Profile!, choose an avatar, reroll the username if needed, set the profile details how Carrie wants them, and click Continue."
         },
         {
           key: :vibe,
@@ -1002,7 +1002,7 @@ class PrototypeCatalog
         {
           key: :profile,
           title: "Build the profile",
-          body: "On Create your Nacho Profile!, choose an avatar, set the profile details how Leo wants them, and click Continue."
+          body: "On Create your Nacho Profile!, choose an avatar, reroll the username if needed, set the profile details how Leo wants them, and click Continue."
         },
         {
           key: :vibe,
@@ -1035,7 +1035,7 @@ class PrototypeCatalog
     def generic_journey_steps
       [
         { key: :enter, title: "Sign in or register", body: "Choose a way into the app and start the flow." },
-        { key: :profile, title: "Build the profile", body: "Set the basic identity and avatar." },
+        { key: :profile, title: "Build the profile", body: "Set the basic identity, choose an avatar, and reroll the username if needed." },
         { key: :vibe, title: "Set the vibe", body: "Choose compatibility settings so the feed can personalize matches." },
         { key: :feed, title: "Browse the feed", body: "Use the feed to host or join a meetup." }
       ]

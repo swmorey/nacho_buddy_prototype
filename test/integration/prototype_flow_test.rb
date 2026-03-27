@@ -245,4 +245,48 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert first_party_match.present?
     refute_equal first_low_key_match, first_party_match
   end
+
+  test "editing vibe from meetup creation returns to plan" do
+    post select_persona_path(persona: "carrie")
+    follow_redirect!
+
+    post welcome_path, params: {
+      mode: "signup",
+      email: "carrie@nachobuddy.app",
+      password: "nachobuddy",
+      password_confirmation: "nachobuddy"
+    }
+    follow_redirect!
+
+    patch profile_path, params: { avatar: "chili", gender: "Woman" }
+    follow_redirect!
+
+    patch vibe_path, params: {
+      conversation_style: "talker",
+      eating_style: "share_plate",
+      drinks: "no_alcohol",
+      energy_level: "low_key",
+      meetup_pace: "quick_bite"
+    }
+    follow_redirect!
+
+    get plan_path
+    assert_includes response.body, "Plan a meetup."
+
+    get vibe_path(return_to: "plan")
+    assert_includes response.body, "What kind of Nacho Buddy are you?"
+
+    patch vibe_path, params: {
+      return_to: "plan",
+      conversation_style: "quiet",
+      eating_style: "separate_plates",
+      drinks: "drink_whatever",
+      energy_level: "energy_flexible",
+      meetup_pace: "pace_flexible"
+    }
+    follow_redirect!
+
+    assert_includes response.body, "Plan a meetup."
+    assert_includes response.body, "Drink whatever you want"
+  end
 end

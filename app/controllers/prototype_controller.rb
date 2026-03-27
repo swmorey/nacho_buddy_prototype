@@ -70,6 +70,7 @@ class PrototypeController < ApplicationController
 
   def vibe
     @vibe_fields = PrototypeCatalog.vibe_fields
+    @return_to = params[:return_to] == "plan" ? "plan" : nil
   end
 
   def update_vibe
@@ -80,7 +81,7 @@ class PrototypeController < ApplicationController
     current_state[:meetup_pace] = params[:meetup_pace].presence || current_state[:meetup_pace]
     persist_state!
 
-    redirect_to feed_path
+    redirect_to(params[:return_to] == "plan" ? plan_path : feed_path)
   end
 
   def feed
