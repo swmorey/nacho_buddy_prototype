@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   root "prototype#landing"
+  get "style-guide", to: "prototype#style_guide"
 
   post "journeys/:persona", to: "prototype#select_persona", as: :select_persona
   post "reset", to: "prototype#reset", as: :reset_prototype

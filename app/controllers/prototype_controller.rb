@@ -8,6 +8,51 @@ class PrototypeController < ApplicationController
     @personas = PrototypeCatalog.journey_personas
   end
 
+  def style_guide
+    @color_sections = [
+      {
+        title: "Brand",
+        colors: [
+          { name: "Nacho Orange", hex: "#ef7e2e", use: "Primary action color across the prototype." },
+          { name: "Bright Orange", hex: "#ff7f1d", use: "Landing page call to action and emphasis." },
+          { name: "Soft Orange", hex: "#ff9c4a", use: "Section labels, markers, and small highlights." }
+        ]
+      },
+      {
+        title: "Support",
+        colors: [
+          { name: "Success Green", hex: "#26a269", use: "Continue actions and positive states." },
+          { name: "Lens Green", hex: "#2aa363", use: "Journey lens status and supportive highlights." },
+          { name: "Sky Blue", hex: "#4f7ff0", use: "Secondary action color on meetup screens." }
+        ]
+      },
+      {
+        title: "Neutrals",
+        colors: [
+          { name: "Shell Black", hex: "#111417", use: "Landing page background and dark shell surfaces." },
+          { name: "Dark Card", hex: "#171b20", use: "Landing cards and journey lens panels." },
+          { name: "Warm Canvas", hex: "#fbf2e6", use: "App background outside the dark shell." },
+          { name: "Screen Base", hex: "#fff7ef", use: "Phone screen background and light panels." },
+          { name: "Ink", hex: "#0f172a", use: "Primary dark text and status bar details." }
+        ]
+      }
+    ]
+
+    @type_styles = [
+      {
+        name: "Primary UI Stack",
+        stack: %("Avenir Next", "Nunito", "Trebuchet MS", sans-serif),
+        use: "Used for headings, body copy, labels, and buttons."
+      }
+    ]
+
+    @ui_notes = [
+      "Rounded corners are prominent. Most cards and inputs use large radii between 1rem and 2rem.",
+      "Orange is the main action color. Green supports confirmation and progress.",
+      "Dark marketing screens and warm in-app screens are intentionally distinct."
+    ]
+  end
+
   def select_persona
     session[:prototype_state] = PrototypeCatalog.default_state_for(params[:persona])
 
@@ -286,8 +331,8 @@ class PrototypeController < ApplicationController
   end
 
   def set_shell_context
-    @landing_page = action_name == "landing"
-    @show_device_frame = action_name != "landing"
+    @landing_page = %w[landing style_guide].include?(action_name)
+    @show_device_frame = !%w[landing style_guide].include?(action_name)
     @journey_profile = PrototypeCatalog.persona(current_state[:persona])
     @journey_guide = PrototypeCatalog.journey_guide_for(current_state[:persona], current_state, action_name) if @show_device_frame
     @journey_complete = current_state[:journey_complete] if @show_device_frame

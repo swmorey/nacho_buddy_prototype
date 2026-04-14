@@ -5,6 +5,8 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
+    assert_includes response.body, "View style guide"
+    assert_includes response.body, "href=\"/style-guide\""
     assert_includes response.body, "Carrie K."
     assert_includes response.body, "Leo R."
     assert_not_includes response.body, "Guest Walkthrough"
@@ -15,6 +17,17 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Technology Sales"
     assert_includes response.body, "Retail, Sporting Goods"
     assert_not_includes response.body, "Emotional Arc"
+  end
+
+  test "style guide page documents the current palette and typography" do
+    get style_guide_path
+
+    assert_response :success
+    assert_includes response.body, "Colors and type used in the prototype"
+    assert_includes response.body, "Nacho Orange"
+    assert_includes response.body, "#ef7e2e"
+    assert_includes response.body, "Avenir Next"
+    assert_includes response.body, "Back to landing page"
   end
 
   test "reroll updates the username instead of advancing the flow" do
