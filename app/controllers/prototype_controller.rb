@@ -9,47 +9,79 @@ class PrototypeController < ApplicationController
   end
 
   def style_guide
-    @color_sections = [
+    @viewport_color_sections = [
       {
-        title: "Brand",
+        title: "Screen and overlay",
         colors: [
-          { name: "Nacho Orange", hex: "#ef7e2e", use: "Primary action color across the prototype." },
-          { name: "Bright Orange", hex: "#ff7f1d", use: "Landing page call to action and emphasis." },
-          { name: "Soft Orange", hex: "#ff9c4a", use: "Section labels, markers, and small highlights." }
+          { value: "#fffdfa", use: "Phone screen gradient at the top." },
+          { value: "#fff7ef", use: "Phone screen gradient base and warm information surfaces." },
+          { value: "#101114", use: "Notch background inside the device viewport." },
+          { value: "#0f172a", use: "Status bar text and the home indicator." },
+          { value: "#111417", use: "Journey-complete overlay backdrop." },
+          { value: "#171b20", use: "Journey-complete overlay card." },
+          { value: "#ff9c4a", use: "Journey-complete eyebrow label." }
         ]
       },
       {
-        title: "Support",
+        title: "Actions and status",
         colors: [
-          { name: "Success Green", hex: "#26a269", use: "Continue actions and positive states." },
-          { name: "Lens Green", hex: "#2aa363", use: "Journey lens status and supportive highlights." },
-          { name: "Sky Blue", hex: "#4f7ff0", use: "Secondary action color on meetup screens." }
+          { value: "#ef7e2e", use: "Primary orange action color across the viewport." },
+          { value: "#ff7f1d", use: "Floating add button in the feed." },
+          { value: "#26a269", use: "Continue and join actions." },
+          { value: "#4f7ff0", use: "Chat send button, message bubbles, and Message Buddy action." },
+          { value: "#21a15d", use: "Active status in chat." },
+          { value: "#1877f2", use: "Facebook social login button." },
+          { value: "#ef4a3d", use: "Back and cancel action text." },
+          { value: "#476075", use: "Buddy filter summary text." },
+          { value: "#e77725", use: "Warm chip text in feed, details, and plan." },
+          { value: "#d46615", use: "Match notification heading." },
+          { value: "#d46e1f", use: "Compatibility Preview heading." },
+          { value: "#eb7c2a", use: "Username reroll chip text." }
         ]
       },
       {
-        title: "Neutrals",
+        title: "Supporting surfaces",
         colors: [
-          { name: "Shell Black", hex: "#111417", use: "Landing page background and dark shell surfaces." },
-          { name: "Dark Card", hex: "#171b20", use: "Landing cards and journey lens panels." },
-          { name: "Warm Canvas", hex: "#fbf2e6", use: "App background outside the dark shell." },
-          { name: "Screen Base", hex: "#fff7ef", use: "Phone screen background and light panels." },
-          { name: "Ink", hex: "#0f172a", use: "Primary dark text and status bar details." }
+          { value: "#fff8f0", use: "Compatibility Preview panel." },
+          { value: "#fff8ef", use: "Match notification surface." },
+          { value: "#fff4e8", use: "Feed vibe chips." },
+          { value: "#fff3e4", use: "Avatar tiles and selected review states." },
+          { value: "#fff2e4", use: "Welcome logo tile, detail chips, and reroll chip." },
+          { value: "#fff1e2", use: "Plan screen location badge." },
+          { value: "#f7f7fa", use: "Chat and feed detail surfaces." },
+          { value: "#f7f7f7", use: "Buddy details info panel." },
+          { value: "#fcfcfd", use: "Feed avatar tiles." },
+          { value: "#e9f8ef", use: "Matched buddy avatar tile." },
+          { value: "#f6d6bb", use: "Warm ring around the welcome tile and preview panel." },
+          { value: "#f3dec9", use: "Chip ring inside Compatibility Preview." },
+          { value: "#ffd8d8", use: "Back and cancel button borders." },
+          { value: "#ffd5b4", use: "Match notification border." }
         ]
       }
     ]
 
-    @type_styles = [
-      {
-        name: "Primary UI Stack",
-        stack: %("Avenir Next", "Nunito", "Trebuchet MS", sans-serif),
-        use: "Used for headings, body copy, labels, and buttons."
-      }
+    @viewport_typography = {
+      stack: %("Avenir Next", "Nunito", "Trebuchet MS", sans-serif),
+      use: "The same stack is used for headings, labels, inputs, buttons, and body copy inside the phone viewport."
+    }
+
+    @neutral_tokens = [
+      { token: "white", use: "Cards, fields, chips, nav, and message bubbles." },
+      { token: "slate-900", use: "Primary headings and strong text." },
+      { token: "slate-800", use: "Emphasis text inside alerts." },
+      { token: "slate-700", use: "Field values and secondary headings." },
+      { token: "slate-600", use: "Body copy, labels, and inactive controls." },
+      { token: "slate-500", use: "Supporting text." },
+      { token: "slate-400", use: "Eyebrows and inactive nav." },
+      { token: "slate-300", use: "Disabled nav and placeholders." },
+      { token: "slate-200", use: "Input and card borders." },
+      { token: "slate-100", use: "Soft borders on feed cards." }
     ]
 
-    @ui_notes = [
-      "Rounded corners are prominent. Most cards and inputs use large radii between 1rem and 2rem.",
-      "Orange is the main action color. Green supports confirmation and progress.",
-      "Dark marketing screens and warm in-app screens are intentionally distinct."
+    @viewport_notes = [
+      "Landing-page colors are intentionally excluded.",
+      "Only styles that appear inside the phone viewport are listed here.",
+      "No second font family is used inside the viewport."
     ]
   end
 
@@ -331,7 +363,8 @@ class PrototypeController < ApplicationController
   end
 
   def set_shell_context
-    @landing_page = %w[landing style_guide].include?(action_name)
+    @landing_page = action_name == "landing"
+    @style_guide_page = action_name == "style_guide"
     @show_device_frame = !%w[landing style_guide].include?(action_name)
     @journey_profile = PrototypeCatalog.persona(current_state[:persona])
     @journey_guide = PrototypeCatalog.journey_guide_for(current_state[:persona], current_state, action_name) if @show_device_frame

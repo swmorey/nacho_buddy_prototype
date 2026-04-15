@@ -23,11 +23,10 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     get style_guide_path
 
     assert_response :success
-    assert_includes response.body, "Colors and type used in the prototype"
-    assert_includes response.body, "Nacho Orange"
+    assert_includes response.body, "Only the phone viewport"
     assert_includes response.body, "#ef7e2e"
     assert_includes response.body, "Avenir Next"
-    assert_includes response.body, "Back to landing page"
+    assert_includes response.body, "Landing-page colors are intentionally excluded."
   end
 
   test "reroll updates the username instead of advancing the flow" do
