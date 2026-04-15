@@ -43,19 +43,19 @@
   <% if @match_notification.present? %>
     <div class="pointer-events-none sticky top-0 z-30 h-0 px-1">
       <div
-        class="rounded-[1.6rem] border border-[#ffd5b4] bg-[#fff8ef] p-4 shadow-[0_18px_40px_rgba(239,126,46,0.16)] opacity-0 translate-y-2 pointer-events-none transition duration-300"
+        class="rounded-[1.6rem] border border-slate-200 bg-[#fff7ef] p-4 shadow-[0_18px_40px_rgba(239,126,46,0.16)] opacity-0 translate-y-2 pointer-events-none transition duration-300"
         data-controller="match-alert"
         data-match-alert-visible-class="opacity-100 translate-y-0">
         <div class="flex items-start gap-3">
           <div class="mt-0.5 text-xl">🫓</div>
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-semibold text-[#d46615]">You’ve got a match.</p>
+            <p class="text-sm font-semibold text-[#ef7e2e]">You’ve got a match.</p>
             <p class="mt-1 text-sm leading-6 text-slate-600">
               <span class="font-semibold text-slate-800"><%= @match_notification[:buddy_username] %></span>
               is in for <%= @match_notification[:location] %> at <%= @match_notification[:time] %>.
             </p>
             <div class="mt-3">
-              <%= link_to "Open meetup and message buddy", match_path, class: "pointer-events-auto inline-flex items-center rounded-full bg-[#ef7e2e] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+              <%= link_to "Open meetup and message buddy", match_path, class: "pointer-events-auto inline-flex items-center rounded-full bg-[#ef7e2e] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:opacity-95" %>
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@
 
   <div class="pointer-events-none sticky top-[8.4rem] z-20 h-0">
     <div class="flex justify-end pr-1">
-      <%= link_to "+", plan_path, class: "pointer-events-auto flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-[1.15rem] bg-[#ff7f1d] text-4xl font-light leading-none text-white shadow-[0_16px_28px_rgba(255,127,29,0.4)] transition hover:bg-[#ef7310]" %>
+      <%= link_to "+", plan_path, class: "pointer-events-auto flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-[1.15rem] bg-[#ef7e2e] text-4xl font-light leading-none text-white shadow-[0_16px_28px_rgba(239,126,46,0.4)] transition hover:opacity-95" %>
     </div>
   </div>
 
@@ -74,7 +74,7 @@
       <div>
         <%= link_to buddy_details_path(slug: buddy[:slug]), class: "block rounded-[2rem] border border-white/80 bg-white px-4 py-4 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,23,42,0.08)]" do %>
           <div class="flex items-start gap-3">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border border-slate-100 bg-[#fcfcfd] text-2xl shadow-sm">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[1rem] border border-slate-100 bg-white text-2xl shadow-sm">
               <%= avatar_emoji(buddy[:avatar]) %>
             </div>
 
@@ -95,7 +95,7 @@
 
               <div class="mt-3 flex flex-wrap gap-2">
                 <% PrototypeCatalog.vibe_labels(buddy, limit: 2).each do |vibe| %>
-                  <span class="rounded-full bg-[#fff4e8] px-2.5 py-1 text-[11px] font-semibold text-[#e77725]"><%= vibe %></span>
+                  <span class="rounded-full bg-[#fff2e4] px-2.5 py-1 text-[11px] font-semibold text-[#ef7e2e]"><%= vibe %></span>
                 <% end %>
               </div>
             </div>

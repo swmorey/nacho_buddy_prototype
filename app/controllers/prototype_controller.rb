@@ -9,79 +9,48 @@ class PrototypeController < ApplicationController
   end
 
   def style_guide
-    @viewport_color_sections = [
+    @app_color_sections = [
       {
-        title: "Screen and overlay",
+        title: "Core accents",
         colors: [
-          { value: "#fffdfa", use: "Phone screen gradient at the top." },
-          { value: "#fff7ef", use: "Phone screen gradient base and warm information surfaces." },
-          { value: "#101114", use: "Notch background inside the device viewport." },
-          { value: "#0f172a", use: "Status bar text and the home indicator." },
-          { value: "#111417", use: "Journey-complete overlay backdrop." },
-          { value: "#171b20", use: "Journey-complete overlay card." },
-          { value: "#ff9c4a", use: "Journey-complete eyebrow label." }
+          { value: "#ef7e2e", use: "Primary action color, labels, icons, and warm chip text." },
+          { value: "#26a269", use: "Continue, join, and positive status." },
+          { value: "#4f7ff0", use: "Messaging actions and user message bubbles." },
+          { value: "#1877f2", use: "Facebook social sign-in button." }
         ]
       },
       {
-        title: "Actions and status",
+        title: "Surfaces",
         colors: [
-          { value: "#ef7e2e", use: "Primary orange action color across the viewport." },
-          { value: "#ff7f1d", use: "Floating add button in the feed." },
-          { value: "#26a269", use: "Continue and join actions." },
-          { value: "#4f7ff0", use: "Chat send button, message bubbles, and Message Buddy action." },
-          { value: "#21a15d", use: "Active status in chat." },
-          { value: "#1877f2", use: "Facebook social login button." },
-          { value: "#ef4a3d", use: "Back and cancel action text." },
-          { value: "#476075", use: "Buddy filter summary text." },
-          { value: "#e77725", use: "Warm chip text in feed, details, and plan." },
-          { value: "#d46615", use: "Match notification heading." },
-          { value: "#d46e1f", use: "Compatibility Preview heading." },
-          { value: "#eb7c2a", use: "Username reroll chip text." }
-        ]
-      },
-      {
-        title: "Supporting surfaces",
-        colors: [
-          { value: "#fff8f0", use: "Compatibility Preview panel." },
-          { value: "#fff8ef", use: "Match notification surface." },
-          { value: "#fff4e8", use: "Feed vibe chips." },
-          { value: "#fff3e4", use: "Avatar tiles and selected review states." },
-          { value: "#fff2e4", use: "Welcome logo tile, detail chips, and reroll chip." },
-          { value: "#fff1e2", use: "Plan screen location badge." },
-          { value: "#f7f7fa", use: "Chat and feed detail surfaces." },
-          { value: "#f7f7f7", use: "Buddy details info panel." },
-          { value: "#fcfcfd", use: "Feed avatar tiles." },
-          { value: "#e9f8ef", use: "Matched buddy avatar tile." },
-          { value: "#f6d6bb", use: "Warm ring around the welcome tile and preview panel." },
-          { value: "#f3dec9", use: "Chip ring inside Compatibility Preview." },
-          { value: "#ffd8d8", use: "Back and cancel button borders." },
-          { value: "#ffd5b4", use: "Match notification border." }
+          { value: "#fffdfa", use: "App background gradient start." },
+          { value: "#fff7ef", use: "App background base and warm panels." },
+          { value: "#fff2e4", use: "Warm chips, avatar tiles, and selected states." },
+          { value: "#e9f8ef", use: "Matched buddy highlight tile." },
+          { value: "#f7f7fa", use: "Secondary info panels." },
+          { value: "#ffffff", use: "Cards, fields, nav, and neutral message bubbles." }
         ]
       }
     ]
 
-    @viewport_typography = {
+    @app_typography = {
       stack: %("Avenir Next", "Nunito", "Trebuchet MS", sans-serif),
-      use: "The same stack is used for headings, labels, inputs, buttons, and body copy inside the phone viewport."
+      use: "One stack is used for headings, labels, inputs, buttons, and body copy across the app screens."
     }
 
     @neutral_tokens = [
-      { token: "white", use: "Cards, fields, chips, nav, and message bubbles." },
-      { token: "slate-900", use: "Primary headings and strong text." },
-      { token: "slate-800", use: "Emphasis text inside alerts." },
+      { token: "slate-900", use: "Primary headings and strongest text." },
       { token: "slate-700", use: "Field values and secondary headings." },
-      { token: "slate-600", use: "Body copy, labels, and inactive controls." },
+      { token: "slate-600", use: "Body copy and secondary buttons." },
       { token: "slate-500", use: "Supporting text." },
-      { token: "slate-400", use: "Eyebrows and inactive nav." },
-      { token: "slate-300", use: "Disabled nav and placeholders." },
-      { token: "slate-200", use: "Input and card borders." },
-      { token: "slate-100", use: "Soft borders on feed cards." }
+      { token: "slate-400", use: "Eyebrows, inactive nav, and placeholders." },
+      { token: "slate-300", use: "Disabled states." },
+      { token: "slate-200", use: "Input, card, and divider borders." }
     ]
 
-    @viewport_notes = [
-      "Landing-page colors are intentionally excluded.",
-      "Only styles that appear inside the phone viewport are listed here.",
-      "No second font family is used inside the viewport."
+    @app_notes = [
+      "Landing, journey panels, and phone chrome are excluded.",
+      "Near-duplicate accent shades were consolidated in the prototype.",
+      "The guide matches the current in-app palette."
     ]
   end
 

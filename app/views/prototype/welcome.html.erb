@@ -1,7 +1,7 @@
 <% content_for :title, "Nacho Buddy" %>
 
 <section class="screen-card flex min-h-[42rem] flex-col justify-center pb-4">
-  <div class="mx-auto mb-8 flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-[#fff2e4] p-1.5 shadow-sm ring-1 ring-[#f6d6bb]">
+  <div class="mx-auto mb-8 flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-[#fff2e4] p-1.5 shadow-sm ring-1 ring-slate-200/80">
     <%= image_tag "logos/logo_optimized.png", alt: "NachoBuddy logo", class: "h-full w-full object-contain" %>
   </div>
 
@@ -32,7 +32,7 @@
       </div>
     <% end %>
 
-    <%= submit_tag @auth_mode == "login" ? "Log In" : "Sign Up", class: "w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+    <%= submit_tag @auth_mode == "login" ? "Log In" : "Sign Up", class: "w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95" %>
   <% end %>
 
   <div class="mt-6 text-center">

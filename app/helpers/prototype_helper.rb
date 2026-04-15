@@ -54,7 +54,7 @@ module PrototypeHelper
     if percent >= 85
       "text-[#26a269]"
     elsif percent >= 68
-      "text-[#ef8b3b]"
+      "text-[#ef7e2e]"
     else
       "text-slate-500"
     end

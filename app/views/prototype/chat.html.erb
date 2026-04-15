@@ -4,12 +4,12 @@
 <section class="screen-card pb-4">
   <div class="flex items-center gap-3 border-b border-slate-200/80 pb-4">
     <%= history_link_to "‹", match_path, class: "text-3xl font-light text-[#ef7e2e]" %>
-    <div class="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-[#fff3e4] text-2xl">
+    <div class="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-[#fff2e4] text-2xl">
       <%= avatar_emoji(@buddy[:avatar]) %>
     </div>
     <div>
       <p class="text-lg font-semibold text-slate-900"><%= @buddy[:username] %></p>
-      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[#21a15d]">Active Now</p>
+      <p class="text-sm font-semibold uppercase tracking-[0.14em] text-[#26a269]">Active Now</p>
     </div>
   </div>
 
@@ -33,8 +33,8 @@
   <% end %>
 
   <% if @review_prompt_ready %>
-    <%= button_to "Mark Meetup Finished", complete_meal_path, method: :post, class: "mt-5 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+    <%= button_to "Mark Meetup Finished", complete_meal_path, method: :post, class: "mt-5 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95" %>
   <% elsif current_state[:meetup_mode] != "hosted" %>
-    <%= button_to "Mark Meetup Finished", complete_meal_path, method: :post, class: "mt-5 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#dc6d1d]" %>
+    <%= button_to "Mark Meetup Finished", complete_meal_path, method: :post, class: "mt-5 w-full rounded-full bg-[#ef7e2e] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95" %>
   <% end %>
 </section>

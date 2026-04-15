@@ -4,10 +4,10 @@
     <div class="max-w-3xl">
       <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#ef7e2e]">Style Guide</p>
       <h1 class="mt-4 text-[2.35rem] font-semibold tracking-[-0.05em] text-slate-900 sm:text-[2.9rem]">
-        Only the phone viewport
+        NachoBuddy app colors and type
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-        This page lists only the type and color choices that appear inside the prototype viewport.
+        This page lists only the styles used inside the simulated NachoBuddy screens.
       </p>
     </div>
 
@@ -19,21 +19,20 @@
   <div class="mt-10 grid gap-6 lg:grid-cols-[1.35fr_0.95fr]">
     <section class="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80">
       <div class="flex items-center justify-between gap-4">
-        <h2 class="text-2xl font-semibold tracking-[-0.03em] text-slate-900">Viewport colors</h2>
-        <p class="text-sm text-slate-500">No landing-page colors included</p>
+        <h2 class="text-2xl font-semibold tracking-[-0.03em] text-slate-900">In-app colors</h2>
+        <p class="text-sm text-slate-500">Reduced to the current palette</p>
       </div>
 
       <div class="mt-6 space-y-6">
-        <% @viewport_color_sections.each do |section| %>
+        <% @app_color_sections.each do |section| %>
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]"><%= section[:title] %></p>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
               <% section[:colors].each do |color| %>
-                <% dark_swatch = %w[#111417 #171b20 #101114 #0f172a].include?(color[:value]) %>
                 <article class="flex items-start gap-4 rounded-[1.4rem] bg-[#fffdfa] p-4 ring-1 ring-slate-200/80">
                   <div class="h-14 w-14 shrink-0 rounded-[1rem] ring-1 ring-slate-200/80" style="background-color: <%= color[:value] %>;"></div>
                   <div class="min-w-0">
-                    <p class="text-sm font-semibold <%= dark_swatch ? 'text-slate-900' : 'text-slate-900' %>"><%= color[:value] %></p>
+                    <p class="text-sm font-semibold text-slate-900"><%= color[:value] %></p>
                     <p class="mt-1 text-sm leading-6 text-slate-600"><%= color[:use] %></p>
                   </div>
                 </article>
@@ -50,8 +49,8 @@
         <article class="mt-5 rounded-[1.5rem] bg-[#fffdfa] p-4 ring-1 ring-slate-200/80">
           <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#ef7e2e]">UI stack</p>
           <p class="mt-3 text-[1.65rem] font-semibold tracking-[-0.04em] text-slate-900">Avenir Next</p>
-          <p class="mt-2 text-sm leading-6 text-slate-600"><%= @viewport_typography[:use] %></p>
-          <p class="mt-3 text-sm leading-6 text-slate-700"><%= @viewport_typography[:stack] %></p>
+          <p class="mt-2 text-sm leading-6 text-slate-600"><%= @app_typography[:use] %></p>
+          <p class="mt-3 text-sm leading-6 text-slate-700"><%= @app_typography[:stack] %></p>
         </article>
       </section>
 
@@ -70,7 +69,7 @@
       <section class="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80">
         <h2 class="text-2xl font-semibold tracking-[-0.03em] text-slate-900">Scope</h2>
         <ul class="mt-5 space-y-3 text-sm leading-6 text-slate-600">
-          <% @viewport_notes.each do |note| %>
+          <% @app_notes.each do |note| %>
             <li class="flex gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#ef7e2e]"></span>
               <span><%= note %></span>
