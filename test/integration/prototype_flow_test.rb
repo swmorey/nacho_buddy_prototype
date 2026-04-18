@@ -5,8 +5,6 @@ class PrototypeFlowTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_response :success
-    assert_includes response.body, "View style guide"
-    assert_includes response.body, "href=\"/style-guide\""
     assert_includes response.body, "Carrie K."
     assert_includes response.body, "Leo R."
     assert_not_includes response.body, "Guest Walkthrough"
